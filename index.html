@@ -73,9 +73,6 @@
     input[type="range"] {
       accent-color: #0284c7;
     }
-    a.ref-link {
-      text-decoration: underline;
-    }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
@@ -96,7 +93,9 @@
 
 <script>
   (function() {
+    // Check if already running as an installed home-screen app (standalone/fullscreen)
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    // Check if user manually dismissed the banner in this browser
     const isDismissed = localStorage.getItem('ohe_install_banner_dismissed') === 'true';
 
     if (!isStandalone && !isDismissed) {
@@ -213,7 +212,7 @@
 
         <!-- Track Gauge Toggle -->
         <div class="mb-3">
-          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Track gauge { G }</label>
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Track Gauge (G)</label>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" data-gauge="1676" class="gauge-btn py-1.5 px-2.5 rounded-lg text-xs font-mono font-semibold border transition bg-sky-50 border-sky-500 text-sky-800">
               1676 mm (Nominal BG)
@@ -222,9 +221,6 @@
               1750 mm (Dynamic BG)
             </button>
           </div>
-          <p class="text-[10.5px] text-slate-500 mt-1">
-            Ref: <a class="ref-link text-sky-700" href="https://www.scribd.com/document/596731124/Irsod-Bg-2022#page=45" target="_blank" rel="noopener noreferrer">IRSOD (BG) 2022, Chapter V-A, Item 2, Note (d), printed p. [37-38], viewer p. [45-46] of 70</a> <a class="ref-link text-[10px] text-slate-500" href="https://www.iricen.gov.in/iricen/other_manual/IRSOD%20(BG)%202022.pdf" target="_blank" rel="noopener noreferrer">[IRSOD PDF]</a> &amp; <a class="ref-link text-sky-700" href="https://www.scribd.com/document/702165546/High-Rise-Ohe-Design-Document-1#page=44" target="_blank" rel="noopener noreferrer">Designs Handout for High Rise OHE, TI/DESIGNS/OHE/2014/00001 Rev-1, Chapter 4, Clause 4.6, printed p. [31], viewer p. 44 of 207</a>
-          </p>
         </div>
 
         <!-- Sliders & Numeric Inputs -->
@@ -232,43 +228,37 @@
           <!-- Superelevation Se -->
           <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
             <div class="flex justify-between items-center mb-1">
-              <label for="inpSe" class="text-xs font-semibold text-slate-700">Superelevation { <span class="font-mono text-sky-700">Se</span> }</label>
+              <label for="inpSe" class="text-xs font-semibold text-slate-700">Superelevation (<span class="font-mono text-sky-700">Se</span>)</label>
               <div class="flex items-center gap-1">
                 <input id="inpSe" type="number" min="0" max="165" step="1" value="52" class="w-20 px-2 py-0.5 text-right font-mono text-xs font-bold border border-slate-300 rounded bg-white" />
                 <span class="text-xs font-mono text-slate-500">mm</span>
               </div>
             </div>
             <input id="rngSe" type="range" min="0" max="165" step="1" value="52" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer" />
-            <p class="text-[10.5px] text-slate-500 mt-1">
-              Ref: <a class="ref-link text-sky-700" href="https://www.scribd.com/document/1056666053/IRPWM-2024#page=29" target="_blank" rel="noopener noreferrer">IR-PWM, Terminology, point (33) "Super-Elevation (SE)", printed p. 29, viewer p. 29 of 492</a> <a class="ref-link text-[10px] text-slate-500" href="https://www.iricen.gov.in/iricen/Track_Manuals/IRPWM%202024%20Corrected%20Up%20To%20ACS%20-%2011%20(26-02-2026).pdf" target="_blank" rel="noopener noreferrer">[IRPWM PDF]</a>
-            </p>
           </div>
 
           <!-- Measurement Note -->
           <p class="text-[11px] text-slate-600 bg-sky-50/80 border border-sky-200/80 rounded-lg px-2.5 py-1.5 leading-snug">
-            <strong>Note:</strong> Measure the contact wire height with the track gauge resting across both rails, and mark <strong>Cw</strong> on the gauge. (Ref: Field procedure)
+            <strong>Note:</strong> Measure the contact wire height with the track gauge resting across both rails, and mark <strong>Cw</strong> on the gauge.
           </p>
 
           <!-- Height of Contact Wire Hcw -->
           <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
             <div class="flex justify-between items-center mb-1">
-              <label for="inpHcw" class="text-xs font-semibold text-slate-700">Plumb measured Height of Contact Wire { <span class="font-mono text-sky-700">Hcw(measured)</span> }</label>
+              <label for="inpHcw" class="text-xs font-semibold text-slate-700">Plumb Measured Height of Contact Wire (<span class="font-mono text-sky-700">Hcw</span>)</label>
               <div class="flex items-center gap-1">
                 <input id="inpHcw" type="number" min="4500" max="7600" step="10" value="5340" class="w-20 px-2 py-0.5 text-right font-mono text-xs font-bold border border-slate-300 rounded bg-white" />
                 <span class="text-xs font-mono text-slate-500">mm</span>
               </div>
             </div>
             <input id="rngHcw" type="range" min="4500" max="7600" step="10" value="5340" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer" />
-            <p class="text-[10.5px] text-slate-500 mt-1">
-              Ref: <a class="ref-link text-sky-700" href="https://www.scribd.com/document/691801176/ACTM-VOLUME-II-PART-2-02-01-2023-2#page=8" target="_blank" rel="noopener noreferrer">IR ACTM Vol. II, Part II (Fixed Installations), List of Appendices, Appendix-1, Clause 2.0 Definitions, Clause 2.7 "Height of contact wire", printed p. 2, viewer p. 420 of 1328</a>
-            </p>
           </div>
 
           <!-- Ground Measured Distance ±M -->
           <div class="bg-amber-50/70 p-2.5 rounded-lg border border-amber-200">
             <div class="flex justify-between items-center mb-1">
               <label for="inpM" class="text-xs font-semibold text-slate-800">
-                Ground Plumb Horizontal Distance ( <span class="font-mono text-amber-800">±M</span>, from T℄ to Cw )
+                Ground Plumb Dist. (<span class="font-mono text-amber-800">±M</span> from T℄ to Cw)
               </label>
               <div class="flex items-center gap-1">
                 <input id="inpM" type="number" min="-600" max="600" step="1" value="133" class="w-20 px-2 py-0.5 text-right font-mono text-xs font-bold border border-amber-400 rounded bg-white text-amber-900" />
@@ -309,13 +299,13 @@
         <!-- Primary Output KPIs -->
         <div class="grid grid-cols-2 gap-2.5 mb-3">
           <div class="p-2.5 rounded-lg bg-slate-900 text-white border border-slate-700">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Pantograph Axis Shifted { Sd (calculated) }</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Panto Axis Shift (Sd)</div>
             <div id="outSd" class="text-lg font-mono font-bold text-sky-400 mt-0.5">+167 mm</div>
             <div id="outSdExact" class="text-[10px] font-mono text-slate-400">Exact: 165.68 mm</div>
           </div>
 
           <div class="p-2.5 rounded-lg bg-emerald-950 text-white border border-emerald-800">
-            <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">Existing Stagger (calculated) (w.r.t P℄)</div>
+            <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">Existing Stagger (w.r.t P℄)</div>
             <div id="outStagger" class="text-lg font-mono font-bold text-emerald-400 mt-0.5">+300 mm</div>
             <div id="outDiff" class="text-[10px] font-mono text-emerald-200">Target Dev: 0 mm</div>
           </div>
@@ -393,24 +383,6 @@
               </marker>
               <marker id="arrowPurpleEnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                 <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9333ea" />
-              </marker>
-              <marker id="arrowBrownStart" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 10 1.5 L 0 5 L 10 8.5 z" fill="#8B4513" />
-              </marker>
-              <marker id="arrowBrownEnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#8B4513" />
-              </marker>
-              <marker id="arrowMagentaStart" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 10 1.5 L 0 5 L 10 8.5 z" fill="#D0107A" />
-              </marker>
-              <marker id="arrowMagentaEnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#D0107A" />
-              </marker>
-              <marker id="arrowOliveStart" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 10 1.5 L 0 5 L 10 8.5 z" fill="#A16207" />
-              </marker>
-              <marker id="arrowOliveEnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A16207" />
               </marker>
             </defs>
 
@@ -591,17 +563,12 @@
 
       const existingStagger = Math.round(existingStaggerExact);
       const deviation = existingStagger - state.targetStagger;
-      const trueAngleRad = Math.asin(Math.min(effectiveSe / state.gauge, 0.99));
-      const trueAngleDeg = (trueAngleRad * 180) / Math.PI;
+      const trueAngleDeg = (Math.asin(Math.min(effectiveSe / state.gauge, 0.99)) * 180) / Math.PI;
 
       const hCorrExact = (Math.abs(state.mVal) * effectiveSe) / state.gauge;
       const hCorrMm = hCorrExact.toFixed(1);
-      const hPclExact = state.hcw * Math.cos(trueAngleRad);
+      const hPclExact = state.hcw * Math.cos((trueAngleDeg * Math.PI) / 180);
       const hPclMm = hPclExact.toFixed(1);
-      const hMinExact = state.hcw + hCorrExact;
-      const hMinMm = hMinExact.toFixed(1);
-      const cosRedExact = state.hcw * (1 - Math.cos(trueAngleRad));
-      const cosRedMm = cosRedExact.toFixed(1);
 
       return {
         effectiveSe,
@@ -615,11 +582,7 @@
         hCorrExact,
         hCorrMm,
         hPclExact,
-        hPclMm,
-        hMinExact,
-        hMinMm,
-        cosRedExact,
-        cosRedMm
+        hPclMm
       };
     }
 
@@ -772,44 +735,43 @@
       let step3Html = '';
       if (state.mastSide === 'inside' && calc.effectiveSe > 0) {
         step3Html = `
-          <div><strong class="text-sky-700">Step 3 { Sd (calculated) } (Apply Sign Rule — Mast on INSIDE):</strong></div>
+          <div><strong class="text-sky-700">Step 3 (Apply Sign Rule — Mast on INSIDE):</strong></div>
           <div>• P℄ tilts towards inside rail (towards Mast) by <span class="text-violet-700 font-bold">${calc.sdRounded} mm</span>.</div>
-          <div>• Therefore, <strong>ADD Sd</strong> to ground horizontal measurement (±M):</div>
+          <div>• Therefore, <strong>ADD Sd</strong> to ground measurement (±M):</div>
           <div class="mt-1 p-2 rounded bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold">
-            Existing Stagger (calculated) = (±M) + Sd<br/>
+            Existing Stagger = (±M) + Sd<br/>
             = (${fmtSigned(state.mVal)}) + (${calc.sdRounded}) = <span class="text-emerald-700 text-sm">${fmtSigned(calc.existingStagger)} mm</span>
           </div>
         `;
       } else if (state.mastSide === 'outside' && calc.effectiveSe > 0) {
         step3Html = `
-          <div><strong class="text-sky-700">Step 3 { Sd (calculated) } (Apply Sign Rule — Mast on OUTSIDE):</strong></div>
+          <div><strong class="text-sky-700">Step 3 (Apply Sign Rule — Mast on OUTSIDE):</strong></div>
           <div>• P℄ tilts towards inside rail (away from Mast) by <span class="text-violet-700 font-bold">${calc.sdRounded} mm</span>.</div>
-          <div>• Therefore, <strong>SUBTRACT Sd</strong> from ground horizontal measurement (±M):</div>
+          <div>• Therefore, <strong>SUBTRACT Sd</strong> from ground measurement (±M):</div>
           <div class="mt-1 p-2 rounded bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold">
-            Existing Stagger (calculated) = (±M) - Sd<br/>
+            Existing Stagger = (±M) - Sd<br/>
             = (${fmtSigned(state.mVal)}) - (${calc.sdRounded}) = <span class="text-emerald-700 text-sm">${fmtSigned(calc.existingStagger)} mm</span>
           </div>
         `;
       } else {
         step3Html = `
-          <div><strong class="text-sky-700">Step 3 { Sd (calculated) } (Tangent Track — No Cant):</strong></div>
+          <div><strong class="text-sky-700">Step 3 (Tangent Track — No Cant):</strong></div>
           <div>• Since Se = 0 mm, P℄ aligns vertically with T℄ (Sd = 0 mm).</div>
           <div class="mt-1 p-2 rounded bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold">
-            Existing Stagger (calculated) = ±M = <span class="text-emerald-700 text-sm">${fmtSigned(calc.existingStagger)} mm</span>
+            Existing Stagger = ±M = <span class="text-emerald-700 text-sm">${fmtSigned(calc.existingStagger)} mm</span>
           </div>
         `;
       }
 
       els.calcStepsBox.innerHTML = `
-        <div><strong class="text-sky-700">Step 1 { Sd (calculated) } (Pantograph Axis Shift Sd):</strong></div>
+        <div><strong class="text-sky-700">Step 1 (Pantograph Axis Shift Sd):</strong></div>
         <div>Sd = (Hcw × Se) / G = (${state.hcw} × ${calc.effectiveSe}) / ${state.gauge} = <strong>${calc.sdExact.toFixed(2)} mm ≈ ${calc.sdRounded} mm</strong></div>
-        <div class="border-t border-slate-200 pt-1.5"><strong class="text-sky-700">Step 2 { ±M (Horizontal) } (Rail Gauge Plumb Horizontal Measurement):</strong></div>
-        <div>• Track Centre (T℄) to Plumb Point (Cw) Horizontal = <strong>${fmtSigned(state.mVal)} mm</strong> (${state.mVal >= 0 ? 'Away from Mast' : 'Towards Mast'})</div>
+        <div class="border-t border-slate-200 pt-1.5"><strong class="text-sky-700">Step 2 (Rail Gauge Plumb Measurement ±M):</strong></div>
+        <div>• Track Centre (T℄) to Plumb Point (Cw) = <strong>${fmtSigned(state.mVal)} mm</strong> (${state.mVal >= 0 ? 'Away from Mast' : 'Towards Mast'})</div>
         <div class="border-t border-slate-200 pt-1.5">${step3Html}</div>
         <div class="border-t border-slate-200 pt-1.5">
-          <strong class="text-purple-700">Step 4 { H_PCL / Cal. Hcw } (Calculated Heights &amp; P℄ Axis):</strong><br/>
-          <div>a. Minimum contact wire height for structure clearance { Hcw min. (calculated) }: <strong>${state.hcw} + ${calc.hCorrMm} = ${calc.hMinMm} mm</strong></div>
-          <div>b. Geometric/design contact wire height along the Pantograph axis { Hcw geo/design (calculated) }: <strong>${state.hcw} × cos(${calc.trueAngleDeg.toFixed(2)}°) = <span class="text-purple-900 font-bold">${calc.hPclMm} mm</span></strong></div>
+          <strong class="text-purple-700">Step 4 (Cal. Hcw / H_PCL Length along P℄ Axis):</strong><br/>
+          • H_PCL = Hcw × cos(θ) = ${state.hcw} × cos(${calc.trueAngleDeg.toFixed(2)}°) = <span class="text-purple-900 font-bold">${calc.hPclMm} mm</span><br/>
           <span class="text-[10.5px] text-slate-500">• Length measured along the inclined P℄ axis from Inclined Rail Level to 0 (P℄).</span>
         </div>
       `;
@@ -823,7 +785,7 @@
       }
 
       els.cadHeaderTitle.textContent = `DWG: ${state.section.toUpperCase()} | ${state.line.toUpperCase()} | MAST ${state.mast.toUpperCase()}`;
-      els.cadHeaderScale.textContent = `CANT { Se }: ${calc.effectiveSe} MM (${calc.trueAngleDeg.toFixed(2)}° | VISUAL ${state.tiltExaggeration}×)`;
+      els.cadHeaderScale.textContent = `CANT: ${calc.effectiveSe} MM (${calc.trueAngleDeg.toFixed(2)}° | VISUAL ${state.tiltExaggeration}×)`;
 
       const layers = {
         backdrop: document.getElementById('layerBackdrop'),
@@ -856,10 +818,7 @@
         wireStroke: '#ffffff',
         mastStroke: '#64748b',
         boxBg: '#0f2942',
-        boxBorder: '#38bdf8',
-        hMinColor: '#8B4513',
-        deltaCwColor: '#D0107A',
-        deltaCosColor: '#A16207'
+        boxBorder: '#38bdf8'
       } : {
         ink: '#0f172a',
         muted: '#475569',
@@ -880,10 +839,7 @@
         wireStroke: '#f59e0b',
         mastStroke: '#334155',
         boxBg: '#ffffff',
-        boxBorder: '#cbd5e1',
-        hMinColor: '#8B4513',
-        deltaCwColor: '#D0107A',
-        deltaCosColor: '#A16207'
+        boxBorder: '#cbd5e1'
       };
 
       const tcX = 445;
@@ -1058,9 +1014,9 @@
         }));
 
         const seMidY = (highRailY + lowRailY) / 2;
-        const triX = isLeftHigh ? dimX - 96 : dimX + 96;
-        const seTextX = isLeftHigh ? triX + 22 : triX - 22;
-        const seAnchor = isLeftHigh ? 'start' : 'end';
+        const labelX = isLeftHigh ? dimX - 10 : dimX + 10;
+        const anchor = isLeftHigh ? 'end' : 'start';
+        const triX = isLeftHigh ? labelX - 78 : labelX + 78;
 
         layers.track.appendChild(svgEl('polygon', {
           points: isLeftHigh
@@ -1072,7 +1028,7 @@
         }));
 
         layers.track.appendChild(svgEl('text', {
-          x: seTextX, y: seMidY + 4, 'text-anchor': seAnchor,
+          x: labelX, y: seMidY + 4, 'text-anchor': anchor,
           fill: '#e11d48', 'font-family': 'JetBrains Mono, monospace', 'font-size': '12', 'font-weight': '700'
         }, `Se = ${calc.effectiveSe} mm`));
       }
@@ -1254,7 +1210,7 @@
           layers.dims,
           tcX, pcZeroX, topDimY1,
           tcTopY + 10, pcZeroY - 8,
-          `Sd { Sd (calculated) } = ${calc.sdRounded} mm`,
+          `Sd = ${calc.sdRounded} mm`,
           pal.pcColor,
           'arrowBlueStart', 'arrowBlueEnd',
           -7, bp
@@ -1280,7 +1236,7 @@
         layers.dims,
         tcX, cwX, botDimY1,
         railMidY + 6, cwGaugeY + 6,
-        `±M Horizontal = ${fmtSigned(state.mVal)} mm`,
+        `±M = ${fmtSigned(state.mVal)} mm`,
         pal.plumbColor,
         'arrowAmberStart', 'arrowAmberEnd',
         -6, bp
@@ -1291,7 +1247,7 @@
           layers.dims,
           tcX, pcProjRailX, botDimY2,
           railMidY + 6, pcProjRailY + 6,
-          `Sd { Sd (calculated) } = ${calc.sdRounded} mm`,
+          `Sd = ${calc.sdRounded} mm`,
           pal.pcColor,
           'arrowBlueStart', 'arrowBlueEnd',
           -6, bp
@@ -1302,13 +1258,13 @@
         layers.dims,
         pcProjRailX, cwX, calc.effectiveSe > 0 ? botDimY3 : botDimY2,
         pcProjRailY + 6, cwGaugeY + 28,
-        `EXISTING STAGGER (calculated) = ${fmtSigned(calc.existingStagger)} mm`,
+        `EXISTING STAGGER = ${fmtSigned(calc.existingStagger)} mm`,
         '#059669',
         'arrowEmeraldStart', 'arrowEmeraldEnd',
         -6, bp
       );
 
-      // Vertical Contact Wire Height { Hcw(measured) }
+      // Vertical Contact Wire Height
       const hcwDimX = 92;
       layers.dims.appendChild(svgEl('line', {
         x1: hcwDimX - 6, y1: cwCenterY, x2: cwX - 16, y2: cwCenterY,
@@ -1326,33 +1282,36 @@
 
       const hcwMidY = (cwCenterY + railMidY) / 2;
       layers.dims.appendChild(svgEl('rect', {
-        x: hcwDimX - 68, y: hcwMidY - 18, width: 136, height: 34, rx: 4,
+        x: hcwDimX - 48, y: hcwMidY - 18, width: 96, height: 34, rx: 4,
         fill: pal.boxBg, stroke: pal.boxBorder, 'stroke-width': '1'
       }));
       layers.dims.appendChild(svgEl('text', {
         x: hcwDimX, y: hcwMidY - 3, 'text-anchor': 'middle',
-        fill: pal.ink, 'font-family': 'JetBrains Mono, monospace', 'font-size': '10.5', 'font-weight': '700'
-      }, `Hcw(measured) = ${state.hcw}`));
+        fill: pal.ink, 'font-family': 'JetBrains Mono, monospace', 'font-size': '11', 'font-weight': '700'
+      }, `Hcw = ${state.hcw}`));
       layers.dims.appendChild(svgEl('text', {
         x: hcwDimX, y: hcwMidY + 11, 'text-anchor': 'middle',
         fill: pal.muted, 'font-family': 'JetBrains Mono, monospace', 'font-size': '10'
       }, `(${(state.hcw / 1000).toFixed(2)} m)`));
 
-      // CALCULATED H_PCL ALONG THE INCLINED P℄ AXIS
+            // CALCULATED H_PCL ALONG THE INCLINED P℄ AXIS (OFFSET TOWARDS HIGHER RAIL SIDE)
       const pclDimGroup = svgEl('g');
-      const offsetSign = 1;
+      const offsetSign = 1; // always towards the mast side (right), which has free space
       const offsetDist = 60;
 
+      // Base at track centre on the Inclined Rail Level, top at 0 (P℄) on the panto axis
       const pclBaseX = tcX;
       const pclBaseY = railMidY;
       const pclTopX = pcZeroX;
       const pclTopY = pcZeroY;
 
+      // Offset perpendicular to the P℄ axis, so the line runs parallel to it
       const dimStartX = pclBaseX + offsetSign * offsetDist * cosA;
       const dimStartY = pclBaseY + offsetSign * offsetDist * sinA;
       const dimEndX = pclTopX + offsetSign * offsetDist * cosA;
       const dimEndY = pclTopY + offsetSign * offsetDist * sinA;
 
+      // Extension lines from the P℄ axis points to the dimension line
       pclDimGroup.appendChild(svgEl('line', {
         x1: pclBaseX, y1: pclBaseY, x2: dimStartX + offsetSign * 6 * cosA, y2: dimStartY + offsetSign * 6 * sinA,
         stroke: pal.vertPantoColor, 'stroke-width': '1', 'stroke-dasharray': '3 2', 'stroke-opacity': '0.75'
@@ -1362,6 +1321,7 @@
         stroke: pal.vertPantoColor, 'stroke-width': '1', 'stroke-dasharray': '3 2', 'stroke-opacity': '0.75'
       }));
 
+      // Dimension line parallel to the blue P℄ axis
       pclDimGroup.appendChild(svgEl('line', {
         x1: dimStartX, y1: dimStartY, x2: dimEndX, y2: dimEndY,
         stroke: pal.vertPantoColor, 'stroke-width': '1.8',
@@ -1369,11 +1329,12 @@
         'marker-end': 'url(#arrowPurpleEnd)'
       }));
 
+      // Label at midpoint
       const pclMidX = (dimStartX + dimEndX) / 2;
       const pclMidY = (dimStartY + dimEndY) / 2;
       const pclLabel = `H_PCL (Cal. Hcw) = ${calc.hPclMm} mm`;
       const pclBoxW = pclLabel.length * 7.2 + 12;
-      const pclLabelX = pclMidX + 12;
+      const pclLabelX = pclMidX + 12; // beside the purple line, on the free side
 
       pclDimGroup.appendChild(svgEl('rect', {
         x: pclLabelX, y: pclMidY - 10, width: pclBoxW, height: 18, rx: 3,
@@ -1386,66 +1347,6 @@
       }, pclLabel));
 
       layers.dims.appendChild(pclDimGroup);
-
-      // SECTION 4.1: Hcw min. (calculated) — solid dark brown (#8B4513) vertical dimension from T℄ level up to contact wire
-      const hMinLineX = tcX - 28;
-      const hMinTopY = cwCenterY - 8;
-      layers.dims.appendChild(svgEl('line', {
-        x1: hMinLineX, y1: railMidY, x2: hMinLineX, y2: hMinTopY,
-        stroke: pal.hMinColor, 'stroke-width': '1.8',
-        'marker-start': 'url(#arrowBrownStart)', 'marker-end': 'url(#arrowBrownEnd)'
-      }));
-      const hMinLabel = `Hcw min. (calculated) = ${calc.hMinMm} mm`;
-      const hMinBoxW = hMinLabel.length * 6.8 + 10;
-      const hMinMidY = (railMidY + hMinTopY) / 2 + 95;
-      layers.dims.appendChild(svgEl('rect', {
-        x: hMinLineX - hMinBoxW - 8, y: hMinMidY - 10, width: hMinBoxW, height: 17, rx: 3,
-        fill: pal.boxBg, 'fill-opacity': '0.94', stroke: pal.hMinColor, 'stroke-width': '1'
-      }));
-      layers.dims.appendChild(svgEl('text', {
-        x: hMinLineX - hMinBoxW / 2 - 8, y: hMinMidY + 2.5, 'text-anchor': 'middle',
-        fill: pal.hMinColor, 'font-family': 'JetBrains Mono, monospace', 'font-size': '10', 'font-weight': '700'
-      }, hMinLabel));
-
-      // SECTION 4.2: Δh Cw (calculated) — solid magenta (#D0107A) short vertical dimension at Cw between T℄ level and Cw mark
-      const deltaCwX = cwX + 14;
-      layers.dims.appendChild(svgEl('line', {
-        x1: deltaCwX, y1: railMidY, x2: deltaCwX, y2: cwGaugeY,
-        stroke: pal.deltaCwColor, 'stroke-width': '1.8',
-        'marker-start': 'url(#arrowMagentaStart)', 'marker-end': 'url(#arrowMagentaEnd)'
-      }));
-      const deltaCwLabel = `Δh Cw (calculated) = ${calc.hCorrMm} mm`;
-      const deltaCwBoxW = deltaCwLabel.length * 6.8 + 10;
-      const deltaCwMidY = (railMidY + cwGaugeY) / 2 - 18;
-      layers.dims.appendChild(svgEl('rect', {
-        x: deltaCwX + 8, y: deltaCwMidY - 9, width: deltaCwBoxW, height: 16, rx: 3,
-        fill: pal.boxBg, 'fill-opacity': '0.94', stroke: pal.deltaCwColor, 'stroke-width': '1'
-      }));
-      layers.dims.appendChild(svgEl('text', {
-        x: deltaCwX + 8 + deltaCwBoxW / 2, y: deltaCwMidY + 2.5, 'text-anchor': 'middle',
-        fill: pal.deltaCwColor, 'font-family': 'JetBrains Mono, monospace', 'font-size': '9.8', 'font-weight': '700'
-      }, deltaCwLabel));
-
-      // SECTION 4.3: Δ cos θ step (calculated) — solid olive gold (#A16207) short vertical step between measured height and geometric height
-      const cosStepX = cwX + 34;
-      const cosStepSpan = 16;
-      const cosStepTopY = cwCenterY - cosStepSpan;
-      layers.dims.appendChild(svgEl('line', {
-        x1: cosStepX, y1: cosStepTopY, x2: cosStepX, y2: cwCenterY,
-        stroke: pal.deltaCosColor, 'stroke-width': '1.8',
-        'marker-start': 'url(#arrowOliveStart)', 'marker-end': 'url(#arrowOliveEnd)'
-      }));
-      const cosStepLabel = `Δ cos θ step (calculated) = ${calc.cosRedMm} mm`;
-      const cosStepBoxW = cosStepLabel.length * 6.8 + 10;
-      const cosStepMidY = (cosStepTopY + cwCenterY) / 2;
-      layers.dims.appendChild(svgEl('rect', {
-        x: cosStepX + 8, y: cosStepMidY - 9, width: cosStepBoxW, height: 16, rx: 3,
-        fill: pal.boxBg, 'fill-opacity': '0.94', stroke: pal.deltaCosColor, 'stroke-width': '1'
-      }));
-      layers.dims.appendChild(svgEl('text', {
-        x: cosStepX + 8 + cosStepBoxW / 2, y: cosStepMidY + 2.5, 'text-anchor': 'middle',
-        fill: pal.deltaCosColor, 'font-family': 'JetBrains Mono, monospace', 'font-size': '9.8', 'font-weight': '700'
-      }, cosStepLabel));
 
       // TITLE BLOCK & STAMPS
       layers.title.appendChild(svgEl('rect', {
@@ -1468,11 +1369,11 @@
       layers.title.appendChild(svgEl('text', {
         x: 26, y: 670, fill: pal.pcColor,
         'font-family': 'JetBrains Mono, monospace', 'font-size': '11', 'font-weight': '700'
-      }, `Sd { Sd (calculated) } = (${state.hcw}×${calc.effectiveSe})/${state.gauge} = ${calc.sdRounded} mm`));
+      }, `Sd = (${state.hcw}×${calc.effectiveSe})/${state.gauge} = ${calc.sdRounded} mm`));
       layers.title.appendChild(svgEl('text', {
         x: 26, y: 690, fill: '#059669',
         'font-family': 'JetBrains Mono, monospace', 'font-size': '11.5', 'font-weight': '800'
-      }, `STAGGER (calculated) = (${fmtSigned(state.mVal)}) ${calc.operationSign} ${calc.sdRounded} = ${fmtSigned(calc.existingStagger)} mm`));
+      }, `STAGGER = (${fmtSigned(state.mVal)}) ${calc.operationSign} ${calc.sdRounded} = ${fmtSigned(calc.existingStagger)} mm`));
 
       const tbW = 365;
       const tbH = 74;
@@ -1631,8 +1532,10 @@
             return;
           }
 
+          // Clone the full visible page (header, sidebar, canvas, legend, footer)
           const pageClone = document.documentElement.cloneNode(true);
 
+          // Strip toolbar action buttons and toast box from the printed page
           pageClone.querySelectorAll('#toastBox').forEach(el => el.remove());
           const toolbar = pageClone.querySelector('header .flex.flex-wrap.items-center.gap-2:last-child');
           if (toolbar) toolbar.remove();
@@ -1690,4 +1593,70 @@
           img.onload = () => {
             const canvas = document.createElement('canvas');
             canvas.width = 2000;
-            canvas.height = 1
+            canvas.height = 1440;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = state.blueprintMode ? '#0b192c' : '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(url);
+
+            canvas.toBlob(pngBlob => {
+              const pngUrl = URL.createObjectURL(pngBlob);
+              const a = document.createElement('a');
+              a.href = pngUrl;
+              a.download = `OHE_Stagger_${state.mast.replace(/\//g, '-')}.png`;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              URL.revokeObjectURL(pngUrl);
+              showToast('Exported high-resolution PNG diagram.');
+            }, 'image/png');
+          };
+          img.src = url;
+        } catch (err) {
+          showToast('PNG export failed.');
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      renderAll();
+    });
+
+    // PWA: register service worker for installability and offline use
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {
+          // Offline/installable features simply won't be available; app still works normally.
+        });
+      });
+    }
+  </script>
+
+<!-- Install App button logic (Chrome/Edge/Android) -->
+<script>
+  let deferredPrompt = null;
+  const installBtn = document.getElementById("installAppBtn");
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = "inline-block";
+  });
+
+  installBtn.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.style.display = "none";
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    installBtn.style.display = "none";
+  });
+</script>
+</body>
+</html>
