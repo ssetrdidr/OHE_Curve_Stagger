@@ -719,8 +719,8 @@
       els.outSdExact.textContent = `for ${state.gauge} mm (${Number(state.gauge) === 1750 ? 'Dynamic BG' : 'Nominal BG'})`;
       els.outSdExact.style.whiteSpace = 'nowrap';
       els.outStagger.textContent = `${fmtSigned(calc.existingStagger)} mm`;
-      els.outDiff.style.whiteSpace = 'nowrap';
-      els.outDiff.textContent = `vs Target (${fmtSigned(state.targetStagger)}): ${fmtSigned(calc.deviation)} mm`;
+      els.outDiff.style.whiteSpace = 'normal';
+      els.outDiff.innerHTML = `Target (${fmtSigned(state.targetStagger)}): <span style="white-space:nowrap;">${fmtSigned(calc.deviation)} mm</span>`;
 
       const maxPermissible = state.mastSide === 'tangent' ? 200 : 300;
       const absStagger = Math.abs(calc.existingStagger);
