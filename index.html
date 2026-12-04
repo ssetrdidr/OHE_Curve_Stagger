@@ -710,6 +710,7 @@
       parent.appendChild(g);
     }
 
+    window.__renderAll = renderAll;
     function renderAll() {
       const calc = computeEngineering();
       const bp = state.blueprintMode;
@@ -1507,7 +1508,9 @@
         if (!pivotAmp) return;
         const t = ((now - pivotT0) / 1000) % pivotPeriod;
         let a;
-        if (t < pivotTravel) {
+        if (window.__ohePinParallel) {
+          a = pivotAmp;
+        } else if (t < pivotTravel) {
           a = pivotAmp * (t / pivotTravel);
         } else if (t < pivotTravel + pivotHold) {
           a = pivotAmp;
@@ -1521,9 +1524,9 @@
         pivotLine.setAttribute('x2', tipX.toFixed(2));
         pivotLine.setAttribute('y2', tipY.toFixed(2));
         updateLiveDim(tipX, tipY, a);
-        window.__ohePivotRaf = requestAnimationFrame(pivotStep);
+        if (!window.__ohePinParallel) window.__ohePivotRaf = requestAnimationFrame(pivotStep);
       };
-      window.__ohePivotRaf = requestAnimationFrame(pivotStep);
+      if (window.__ohePinParallel) pivotStep(0); else window.__ohePivotRaf = requestAnimationFrame(pivotStep);
 
       // Hcw(measured): bottom of contact wire down to Cw
       refLine(cwX, wireBottomY, xHcwMeas, wireBottomY, pal.muted);
@@ -1794,7 +1797,12 @@
           }
 
           // Clone the full visible page (header, sidebar, canvas, legend, footer)
+          const __pdfView = window.__cadGetView ? window.__cadGetView() : null;
+          if (window.__cadResetView) window.__cadResetView();
+          window.__cadPinParallel(true);
           const pageClone = document.documentElement.cloneNode(true);
+          window.__cadPinParallel(false);
+          if (__pdfView && window.__cadRestoreView) window.__cadRestoreView(__pdfView);
 
           // Strip toolbar action buttons and toast box from the printed page
           pageClone.querySelectorAll('#toastBox').forEach(el => el.remove());
@@ -1849,7 +1857,9 @@
           const serializer = new XMLSerializer();
           const __savedView = window.__cadGetView ? window.__cadGetView() : null;
           if (window.__cadResetView) window.__cadResetView();
+          window.__cadPinParallel(true);
           const svgStr = serializer.serializeToString(els.cadSvg);
+          window.__cadPinParallel(false);
           if (__savedView && window.__cadRestoreView) window.__cadRestoreView(__savedView);
           const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
           const url = URL.createObjectURL(svgBlob);
@@ -1988,6 +1998,10 @@
   document.getElementById('zoomReset').addEventListener('click', reset);
 
   // Used by the export code so PNG/PDF always show the full drawing
+  window.__cadPinParallel = (on) => {
+    window.__ohePinParallel = on;
+    if (window.__renderAll) window.__renderAll();
+  };
   window.__cadResetView = reset;
   window.__cadRestoreView = (v) => { vb = v; apply(); };
   window.__cadGetView = () => ({ ...vb });
