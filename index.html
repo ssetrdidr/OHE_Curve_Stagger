@@ -1624,15 +1624,15 @@
       }, '→ (-) TOWARDS MAST'));
 
       layers.title.appendChild(svgEl('rect', {
-        x: 16, y: 650, width: 350, height: 54, rx: 5,
+        x: 16, y: 700, width: 350, height: 54, rx: 5,
         fill: pal.boxBg, stroke: pal.boxBorder, 'stroke-width': '1.2'
       }));
       layers.title.appendChild(svgEl('text', {
-        x: 26, y: 670, fill: '#4d7c0f',
+        x: 26, y: 720, fill: '#4d7c0f',
         'font-family': 'JetBrains Mono, monospace', 'font-size': '11', 'font-weight': '700'
       }, `Sd = (${state.hcw}×${calc.effectiveSe})/${state.gauge} = ${calc.sdRounded} mm`));
       layers.title.appendChild(svgEl('text', {
-        x: 26, y: 690, fill: '#065f46',
+        x: 26, y: 740, fill: '#065f46',
         'font-family': 'JetBrains Mono, monospace', 'font-size': '11.5', 'font-weight': '800'
       }, `STAGGER = (${fmtSigned(state.mVal)}) ${calc.operationSign} ${calc.sdRounded} = ${fmtSigned(calc.existingStagger)} mm`));
 
