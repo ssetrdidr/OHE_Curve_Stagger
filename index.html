@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Indian Railways OHE Stagger &amp; Superelevation CAD Visualizer — Sandeep Mushini</title>
+  <title>Indian Railways OHE Stagger &amp; Super-elevation CAD Visualizer — Sandeep Mushini</title>
 
 <!-- Open Graph / WhatsApp / Facebook Preview Card Meta Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ssetrdidr.github.io/OHE_Curve_Stagger/" />
-  <meta property="og:title" content="Indian Railways OHE Stagger &amp; Superelevation CAD Visualizer — Sandeep Mushini" />
+  <meta property="og:title" content="Indian Railways OHE Stagger &amp; Super-elevation CAD Visualizer — Sandeep Mushini" />
   <meta property="og:description" content="25kV AC Traction Contact Wire Stagger &amp; Cant Cross-Section CAD Analyzer and Rail Gauge Plumb Back-Calculation Tool." />
   <meta property="og:image" content="https://ssetrdidr.github.io/OHE_Curve_Stagger/preview-image.png" />
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://ssetrdidr.github.io/OHE_Curve_Stagger/" />
-  <meta name="twitter:title" content="Indian Railways OHE Stagger &amp; Superelevation CAD Visualizer — Sandeep Mushini" />
+  <meta name="twitter:title" content="Indian Railways OHE Stagger &amp; Super-elevation CAD Visualizer — Sandeep Mushini" />
   <meta name="twitter:description" content="25kV AC Traction Contact Wire Stagger &amp; Cant Cross-Section CAD Analyzer and Rail Gauge Plumb Back-Calculation Tool." />
   <meta name="twitter:image" content="https://ssetrdidr.github.io/OHE_Curve_Stagger/preview-image.png" />
   
@@ -80,7 +80,7 @@
 <div id="pwa-install-banner" style="display:none; background:#1e293b; color:#ffffff; padding:12px 16px; font-family:system-ui, -apple-system, sans-serif; font-size:13px; border-bottom:3px solid #2ea44f; position:relative; z-index:9999; box-shadow:0 2px 6px rgba(0,0,0,0.2);">
   <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; max-width:900px; margin:0 auto;">
     <div>
-      <strong style="font-size:14px; color:#4ade80;">📲 Install OHE Stagger App on Android</strong>
+      <strong style="font-size:14px; color:#4ade80;">📲 Install OHE Curve Stagger App on Android</strong>
       <ol style="margin:6px 0 0 18px; padding:0; line-height:1.5; color:#e2e8f0;">
         <li>Tap <strong>⋮</strong> (three dots) in Chrome's top-right corner.</li>
         <li>Select <strong>"📲 Install and create a shortcut"</strong> (or <em>Add to Home screen</em>).</li>
@@ -225,10 +225,10 @@
 
         <!-- Sliders & Numeric Inputs -->
         <div class="space-y-3">
-          <!-- Superelevation Se -->
+          <!-- Super-elevation Se -->
           <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
             <div class="flex justify-between items-center mb-1">
-              <label for="inpSe" class="text-xs font-semibold text-slate-700">Superelevation (<span class="font-mono text-sky-700">Se</span>)</label>
+              <label for="inpSe" class="text-xs font-semibold text-slate-700">Super-elevation {<span class="font-mono text-rose-600">Se</span>}</label>
               <div class="flex items-center gap-1">
                 <input id="inpSe" type="number" min="0" max="165" step="1" value="52" class="w-20 px-2 py-0.5 text-right font-mono text-xs font-bold border border-slate-300 rounded bg-white" />
                 <span class="text-xs font-mono text-slate-500">mm</span>
@@ -245,7 +245,7 @@
           <!-- Height of Contact Wire Hcw -->
           <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
             <div class="flex justify-between items-center mb-1">
-              <label for="inpHcw" class="text-xs font-semibold text-slate-700">Plumb Measured Height of Contact Wire (<span class="font-mono text-sky-700">Hcw</span>)</label>
+              <label for="inpHcw" class="text-xs font-semibold text-slate-700">Plumb measured Height of Contact Wire {<span class="font-mono text-slate-900">Hcw(measured)</span>}</label>
               <div class="flex items-center gap-1">
                 <input id="inpHcw" type="number" min="4500" max="7600" step="10" value="5340" class="w-20 px-2 py-0.5 text-right font-mono text-xs font-bold border border-slate-300 rounded bg-white" />
                 <span class="text-xs font-mono text-slate-500">mm</span>
@@ -258,7 +258,7 @@
           <div class="bg-amber-50/70 p-2.5 rounded-lg border border-amber-200">
             <div class="flex justify-between items-center mb-1">
               <label for="inpM" class="text-xs font-semibold text-slate-800">
-                Ground Plumb Dist. (<span class="font-mono text-amber-800">±M</span> from T℄ to Cw)
+                Ground Plumb Horizontal Distance ( <span class="font-mono text-amber-800">±M</span>, from T℄ to Cw )
               </label>
               <div class="flex items-center gap-1">
                 <input id="inpM" type="number" min="-600" max="600" step="1" value="133" class="w-20 px-2 py-0.5 text-right font-mono text-xs font-bold border border-amber-400 rounded bg-white text-amber-900" />
@@ -299,13 +299,13 @@
         <!-- Primary Output KPIs -->
         <div class="grid grid-cols-2 gap-2.5 mb-3">
           <div class="p-2.5 rounded-lg bg-slate-900 text-white border border-slate-700">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Panto Axis Shift (Sd)</div>
-            <div id="outSd" class="text-lg font-mono font-bold text-sky-400 mt-0.5">+167 mm</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Pantograph Axis Shifted {Sd(calculated)}</div>
+            <div id="outSd" class="text-lg font-mono font-bold text-lime-400 mt-0.5">+167 mm</div>
             <div id="outSdExact" class="text-[10px] font-mono text-slate-400">Exact: 165.68 mm</div>
           </div>
 
           <div class="p-2.5 rounded-lg bg-emerald-950 text-white border border-emerald-800">
-            <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">Existing Stagger (w.r.t P℄)</div>
+            <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">Existing Stagger (calculated)</div>
             <div id="outStagger" class="text-lg font-mono font-bold text-emerald-400 mt-0.5">+300 mm</div>
             <div id="outDiff" class="text-[10px] font-mono text-emerald-200">Target Dev: 0 mm</div>
           </div>
@@ -325,10 +325,10 @@
     </section>
 
     <!-- Right Main Panel: Interactive CAD Drawing Canvas & Linetype Legend -->
-    <section class="lg:col-span-8 flex flex-col gap-4">
+    <section class="lg:col-span-8 flex flex-col gap-4 lg:sticky lg:top-3 lg:self-start lg:h-[calc(100vh-1.5rem)]">
 
       <!-- CAD Viewport Frame -->
-      <div class="bg-white rounded-xl shadow-sm border border-slate-300 overflow-hidden flex flex-col flex-1">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-300 overflow-hidden flex flex-col flex-1 lg:min-h-0">
         <!-- CAD Title Strip -->
         <div class="bg-slate-800 text-slate-200 px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-mono border-b border-slate-700">
           <div class="flex items-center gap-2">
@@ -336,6 +336,12 @@
             <span id="cadHeaderTitle" class="font-semibold text-white">DWG: BHEEMA BRIDGE | UP LINE | MAST 257/03</span>
           </div>
           <div class="flex items-center gap-3 text-[11px] text-slate-300">
+            <div class="flex items-center gap-1">
+              <button id="zoomIn" type="button" title="Zoom in (or scroll up over the drawing)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold">+</button>
+              <button id="zoomOut" type="button" title="Zoom out (or scroll down over the drawing)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold">&minus;</button>
+              <button id="zoomReset" type="button" title="Reset view (or double-click the drawing)" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-white">Reset</button>
+            </div>
+            <span>|</span>
             <span id="cadHeaderScale">CANT ANGLE: 1.78° (VISUAL 4×)</span>
             <span>|</span>
             <span>ALL DIMS IN MM</span>
@@ -343,8 +349,8 @@
         </div>
 
         <!-- Responsive SVG Canvas Container -->
-        <div id="canvasWrapper" class="relative w-full flex-1 min-h-[540px] sm:min-h-[620px] cad-grid-light flex items-center justify-center overflow-hidden select-none">
-          <svg id="cadSvg" viewBox="0 0 1000 720" class="w-full h-full max-h-[740px]" xmlns="http://www.w3.org/2000/svg">
+        <div id="canvasWrapper" class="relative w-full flex-1 min-h-[540px] sm:min-h-[620px] lg:min-h-0 cad-grid-light flex items-center justify-center overflow-hidden select-none">
+          <svg id="cadSvg" viewBox="0 0 1000 760" class="w-full h-full max-h-[740px]" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <!-- Arrowhead Markers -->
               <marker id="arrowStart" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -367,10 +373,10 @@
                 <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
               </marker>
               <marker id="arrowEmeraldStart" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 10 1.5 L 0 5 L 10 8.5 z" fill="#059669" />
+                <path d="M 10 1.5 L 0 5 L 10 8.5 z" fill="#065f46" />
               </marker>
               <marker id="arrowEmeraldEnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669" />
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#065f46" />
               </marker>
               <marker id="arrowRoseStart" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                 <path d="M 10 1.5 L 0 5 L 10 8.5 z" fill="#e11d48" />
@@ -445,7 +451,7 @@
             <div class="flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded border border-slate-200">
               <span class="text-slate-700 font-semibold truncate">Contact Wire Plumb Line</span>
               <div class="flex items-center gap-2 shrink-0">
-                <svg width="76" height="10"><line x1="0" y1="5" x2="76" y2="5" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3" /></svg>
+                <svg width="76" height="10"><line x1="0" y1="5" x2="76" y2="5" stroke="#92400e" stroke-width="2" stroke-dasharray="5 3" /></svg>
               </div>
             </div>
 
@@ -453,7 +459,7 @@
             <div class="flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded border border-slate-200">
               <span class="text-slate-700 font-semibold truncate">P℄ Plumb Projection</span>
               <div class="flex items-center gap-2 shrink-0">
-                <svg width="76" height="10"><line x1="0" y1="5" x2="76" y2="5" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="1.5 5" stroke-linecap="round" /></svg>
+                <svg width="76" height="10"><line x1="0" y1="5" x2="76" y2="5" stroke="#9333ea" stroke-width="2.2" stroke-dasharray="1.5 5" stroke-linecap="round" /></svg>
               </div>
             </div>
           </div>
@@ -471,6 +477,17 @@
     </div>
   </footer>
 
+  <!-- References (bottom of page) -->
+  <section class="max-w-screen-2xl mx-auto px-4 py-4 text-[11px] font-mono text-slate-600 leading-relaxed">
+    <div class="font-bold text-slate-700 uppercase tracking-wider mb-1">References</div>
+    <ol class="list-decimal pl-5 space-y-1">
+      <li><a style="color:#db2777;" class="underline" href="https://www.scribd.com/document/596731124/Irsod-Bg-2022#page=45" target="_blank" rel="noopener noreferrer">IRSOD (BG) 2022, Chapter V-A, Item 2, Note (d), printed p. [37–38] (viewer p. [45–46] of 70)</a> (Track gauge G; help reference for 2. Step-by-Step Back Calculation, Step 4a: Hcw min.(calculated)) — <a style="color:#db2777;" class="underline" href="https://www.iricen.gov.in/iricen/other_manual/IRSOD%20(BG)%202022.pdf" target="_blank" rel="noopener noreferrer">IRICEN PDF</a></li>
+      <li><a style="color:#9333ea;" class="underline" href="https://www.scribd.com/document/691801176/ACTM-VOLUME-II-PART-2-02-01-2023-2#page=8" target="_blank" rel="noopener noreferrer">IR ACTM Vol. II, Part II (Fixed Installations), List of Appendices, Appendix-1, Clause 2.0 Definitions, Clause 2.7 "Height of contact wire", printed p. [2] (viewer p. [420] of 1328)</a> (Hcw(measured); help reference for 2. Step-by-Step Back Calculation, Step 4b: Hcw geo/design(calculated)).</li>
+      <li><a style="color:#4d7c0f;" class="underline" href="https://www.scribd.com/document/702165546/High-Rise-Ohe-Design-Document-1#page=44" target="_blank" rel="noopener noreferrer">Designs Handout for High Rise OHE, TI/DESIGNS/OHE/2014/00001 Rev-1, Chapter 4, Clause 4.6, printed p. [31] (viewer p. [44] of 207)</a> (Pantograph Axis Shifted {Sd(calculated)}; Track gauge G, dynamic 1750 mm).</li>
+      <li><a style="color:#e11d48;" class="underline" href="https://www.scribd.com/document/1056666053/IRPWM-2024#page=29" target="_blank" rel="noopener noreferrer">IR-PWM, Terminology, point (33) "Super-Elevation (SE)", printed p. [29] (viewer p. [29] of 492)</a> (Super-elevation {Se}) — <a style="color:#e11d48;" class="underline" href="https://www.iricen.gov.in/iricen/Track_Manuals/IRPWM%202024%20Corrected%20Up%20To%20ACS%20-%2011%20(26-02-2026).pdf" target="_blank" rel="noopener noreferrer">IRICEN PDF</a></li>
+    </ol>
+  </section>
+
   <!-- Toast Notification Box -->
   <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-xs font-mono px-4 py-2.5 rounded-lg shadow-lg border border-slate-700"></div>
 
@@ -482,7 +499,7 @@
       mast: '257/03',
       mastSide: 'inside', // 'inside' | 'outside' | 'tangent'
       gauge: 1676,        // 1676 or 1750
-      se: 52,             // Superelevation in mm
+      se: 52,             // Super-elevation in mm
       hcw: 5340,          // Height of Contact Wire in mm
       mVal: 133,          // ±M from T℄ to Cw in mm
       targetStagger: 300,
@@ -709,9 +726,12 @@
       const calc = computeEngineering();
       const bp = state.blueprintMode;
 
-      els.outSd.textContent = `${fmtSigned(calc.sdRounded)} mm`;
-      els.outSdExact.textContent = `Exact: ${calc.sdExact.toFixed(2)} mm (${state.gauge} mm G)`;
+      els.outSd.innerHTML = `${fmtSigned(calc.sdRounded)} mm <span class="text-[10px] font-mono text-slate-400">(${calc.sdExact.toFixed(2)})</span>`;
+      els.outSd.style.whiteSpace = 'nowrap';
+      els.outSdExact.textContent = `for ${state.gauge} mm (${Number(state.gauge) === 1750 ? 'Dynamic BG' : 'Nominal BG'})`;
+      els.outSdExact.style.whiteSpace = 'nowrap';
       els.outStagger.textContent = `${fmtSigned(calc.existingStagger)} mm`;
+      els.outDiff.style.whiteSpace = 'nowrap';
       els.outDiff.textContent = `vs Target (${fmtSigned(state.targetStagger)}): ${fmtSigned(calc.deviation)} mm`;
 
       const maxPermissible = state.mastSide === 'tangent' ? 200 : 300;
@@ -732,47 +752,91 @@
         els.mastSideHint.textContent = 'Tangent / Straight Track (Se = 0 mm). P℄ coincides with T℄ → Stagger equals ±M.';
       }
 
+      const sym = (t, c) => `<i style="color:${c};font-style:italic;">${t}</i>`;
+      const C_SD = '#4d7c0f', C_HCW = '#0f172a', C_SE = '#e11d48', C_M = '#92400e';
+      const C_MIN = '#db2777', C_DH = '#4338ca', C_GEO = '#9333ea';
+      const N = '#334155';
+      const sdSym = sym('Sd', C_SD), mSym = sym('±M', C_M);
       let step3Html = '';
+      const existBox = (lines) => `
+          <div class="mt-1 p-2 rounded bg-emerald-50 border border-emerald-200" style="color:${N};">
+            ${lines}
+          </div>`;
       if (state.mastSide === 'inside' && calc.effectiveSe > 0) {
         step3Html = `
-          <div><strong class="text-sky-700">Step 3 (Apply Sign Rule — Mast on INSIDE):</strong></div>
-          <div>• P℄ tilts towards inside rail (towards Mast) by <span class="text-violet-700 font-bold">${calc.sdRounded} mm</span>.</div>
-          <div>• Therefore, <strong>ADD Sd</strong> to ground measurement (±M):</div>
-          <div class="mt-1 p-2 rounded bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold">
-            Existing Stagger = (±M) + Sd<br/>
-            = (${fmtSigned(state.mVal)}) + (${calc.sdRounded}) = <span class="text-emerald-700 text-sm">${fmtSigned(calc.existingStagger)} mm</span>
-          </div>
+          <div><strong class="text-sky-700">Step 3: Apply Sign Rule — Mast on INSIDE</strong></div>
+          <div class="text-[10.5px] text-slate-500 mt-1">• P℄ tilts towards inside rail (towards Mast) by <span class="font-bold" style="color:#4d7c0f;">${calc.sdRounded} mm</span>.</div>
+          <div class="text-[10.5px] text-slate-500 mt-1">• Therefore, <strong>ADD ${sdSym}</strong> to ${mSym}:</div>
+          ${existBox(`
+            <div style="color:#065f46;font-weight:700;">Existing Stagger(calculated)</div>
+            <div style="padding-left:16px;">= ${mSym} + ${sdSym}</div>
+            <div style="padding-left:32px;">= (<span style="color:#92400e;font-weight:700;">${fmtSigned(state.mVal)}</span>) + (<span style="color:#4d7c0f;font-weight:700;">${calc.sdRounded}</span>)</div>
+            <div style="padding-left:48px;color:#065f46;font-weight:700;">= ${fmtSigned(calc.existingStagger)} mm</div>`)}
         `;
       } else if (state.mastSide === 'outside' && calc.effectiveSe > 0) {
         step3Html = `
-          <div><strong class="text-sky-700">Step 3 (Apply Sign Rule — Mast on OUTSIDE):</strong></div>
-          <div>• P℄ tilts towards inside rail (away from Mast) by <span class="text-violet-700 font-bold">${calc.sdRounded} mm</span>.</div>
-          <div>• Therefore, <strong>SUBTRACT Sd</strong> from ground measurement (±M):</div>
-          <div class="mt-1 p-2 rounded bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold">
-            Existing Stagger = (±M) - Sd<br/>
-            = (${fmtSigned(state.mVal)}) - (${calc.sdRounded}) = <span class="text-emerald-700 text-sm">${fmtSigned(calc.existingStagger)} mm</span>
-          </div>
+          <div><strong class="text-sky-700">Step 3: Apply Sign Rule — Mast on OUTSIDE</strong></div>
+          <div class="text-[10.5px] text-slate-500 mt-1">• P℄ tilts towards inside rail (away from Mast) by <span class="font-bold" style="color:#4d7c0f;">${calc.sdRounded} mm</span>.</div>
+          <div class="text-[10.5px] text-slate-500 mt-1">• Therefore, <strong>SUBTRACT ${sdSym}</strong> from ${mSym}:</div>
+          ${existBox(`
+            <div style="color:#065f46;font-weight:700;">Existing Stagger(calculated)</div>
+            <div style="padding-left:16px;">= ${mSym} - ${sdSym}</div>
+            <div style="padding-left:32px;">= (<span style="color:#92400e;font-weight:700;">${fmtSigned(state.mVal)}</span>) - (<span style="color:#4d7c0f;font-weight:700;">${calc.sdRounded}</span>)</div>
+            <div style="padding-left:48px;color:#065f46;font-weight:700;">= ${fmtSigned(calc.existingStagger)} mm</div>`)}
         `;
       } else {
         step3Html = `
-          <div><strong class="text-sky-700">Step 3 (Tangent Track — No Cant):</strong></div>
-          <div>• Since Se = 0 mm, P℄ aligns vertically with T℄ (Sd = 0 mm).</div>
-          <div class="mt-1 p-2 rounded bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold">
-            Existing Stagger = ±M = <span class="text-emerald-700 text-sm">${fmtSigned(calc.existingStagger)} mm</span>
-          </div>
+          <div><strong class="text-sky-700">Step 3: Tangent Track — No Cant</strong></div>
+          <div class="text-[10.5px] text-slate-500 mt-1">• Since ${sym('Se', C_SE)} = 0 mm, P℄ aligns vertically with T℄ (${sdSym} = 0 mm).</div>
+          ${existBox(`
+            <div style="color:#065f46;font-weight:700;">Existing Stagger(calculated)</div>
+            <div style="padding-left:16px;color:#065f46;font-weight:700;">= ${mSym} = ${fmtSigned(calc.existingStagger)} mm</div>`)}
         `;
       }
 
+      const dhCwMm = (Math.abs(state.mVal) * Math.tan((calc.trueAngleDeg * Math.PI) / 180)).toFixed(1);
+      const hcwMinMm = (state.hcw + Number(dhCwMm)).toFixed(1);
       els.calcStepsBox.innerHTML = `
-        <div><strong class="text-sky-700">Step 1 (Pantograph Axis Shift Sd):</strong></div>
-        <div>Sd = (Hcw × Se) / G = (${state.hcw} × ${calc.effectiveSe}) / ${state.gauge} = <strong>${calc.sdExact.toFixed(2)} mm ≈ ${calc.sdRounded} mm</strong></div>
-        <div class="border-t border-slate-200 pt-1.5"><strong class="text-sky-700">Step 2 (Rail Gauge Plumb Measurement ±M):</strong></div>
-        <div>• Track Centre (T℄) to Plumb Point (Cw) = <strong>${fmtSigned(state.mVal)} mm</strong> (${state.mVal >= 0 ? 'Away from Mast' : 'Towards Mast'})</div>
-        <div class="border-t border-slate-200 pt-1.5">${step3Html}</div>
-        <div class="border-t border-slate-200 pt-1.5">
-          <strong class="text-purple-700">Step 4 (Cal. Hcw / H_PCL Length along P℄ Axis):</strong><br/>
-          • H_PCL = Hcw × cos(θ) = ${state.hcw} × cos(${calc.trueAngleDeg.toFixed(2)}°) = <span class="text-purple-900 font-bold">${calc.hPclMm} mm</span><br/>
-          <span class="text-[10.5px] text-slate-500">• Length measured along the inclined P℄ axis from Inclined Rail Level to 0 (P℄).</span>
+        <div style="margin-top:0;padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;">
+        <div><strong class="text-sky-700">Step 1: Pantograph Axis Shift Sd</strong></div>
+        <div style="margin-top:4px;padding-left:8px;border-left:3px solid ${C_SD};">
+          <div style="color:${N};font-weight:700;">${sym('Sd', C_SD)} = (${sym('Hcw(measured)', C_HCW)} × ${sym('Se', C_SE)}) / ${sym('G', N)}</div>
+          <div style="padding-left:16px;color:${N};">= (<span style="color:#0f172a;">${state.hcw}</span> × <span style="color:#e11d48;">${calc.effectiveSe}</span>) / ${state.gauge}</div>
+          <div style="padding-left:32px;color:${N};">= <span style="color:#4d7c0f;font-weight:700;">${calc.sdExact.toFixed(2)} mm</span></div>
+          <div style="padding-left:48px;color:${C_SD};font-weight:700;">≈ ${calc.sdRounded} mm</div>
+        </div>
+
+        </div>
+        <div style="margin-top:6px;padding:6px;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;">
+        <div><strong class="text-sky-700">Step 2: Rail Gauge Plumb Measurement ±M</strong></div>
+        <div style="margin-top:4px;padding-left:8px;border-left:3px solid ${C_M};">
+          <div style="color:${N};font-weight:700;">${mSym} <span style="color:${C_M};">= ${fmtSigned(state.mVal)} mm</span></div>
+          <div class="text-[10.5px] text-slate-500 mt-1">• Track Centre (T℄) to Plumb Point (Cw), ${state.mVal >= 0 ? 'away from Mast' : 'towards Mast'}.</div>
+        </div>
+
+        </div>
+        <div style="margin-top:6px;padding:6px;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;"><div style="padding-left:8px;border-left:3px solid #065f46;">${step3Html}</div></div>
+
+        <div style="margin-top:6px;padding:6px;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;">
+          <strong class="text-sky-700">Step 4: Heights calculated</strong>
+
+          <div style="margin-top:8px;padding-left:8px;border-left:3px solid ${C_MIN};">
+            <div style="color:${C_MIN};font-weight:700;">a. Minimum contact wire height for structure clearance</div>
+            <div style="padding-left:16px;color:${C_MIN};font-weight:700;">{${sym('Hcw min.(calculated)', C_MIN)}}</div>
+            <div style="padding-left:32px;color:${N};">= ${sym('Hcw(measured)', C_HCW)} + ${sym('Δh Cw', C_DH)}</div>
+            <div style="padding-left:48px;color:${N};">= <span style="color:#0f172a;">${state.hcw}</span> + <span style="color:#4338ca;">${dhCwMm}</span></div>
+            <div style="padding-left:64px;color:${C_MIN};font-weight:700;">= ${hcwMinMm} mm</div>
+            <div class="text-[10.5px] text-slate-500 mt-1">• Length along the ground vertical above the level of the inner rail, increased by half the super-elevation (½${sym('Se', C_SE)}).</div>
+          </div>
+
+          <div style="margin-top:12px;padding-left:8px;border-left:3px solid ${C_GEO};">
+            <div style="color:${C_GEO};font-weight:700;">b. Geometric/design contact wire height along the Pantograph axis</div>
+            <div style="padding-left:16px;color:${C_GEO};font-weight:700;">{${sym('Hcw geo/design(calculated)', C_GEO)}}</div>
+            <div style="padding-left:32px;color:${N};">= ${sym('Hcw(measured)', C_HCW)} × cos(${sym('θ', N)})</div>
+            <div style="padding-left:48px;color:${N};">= <span style="color:#0f172a;">${state.hcw}</span> × cos(${calc.trueAngleDeg.toFixed(2)}°)</div>
+            <div style="padding-left:64px;color:${C_GEO};font-weight:700;">= ${calc.hPclMm} mm</div>
+            <div class="text-[10.5px] text-slate-500 mt-1">• Length along the inclined P℄ axis from Inclined Rail Level (T℄) to 0 (P℄).</div>
+          </div>
         </div>
       `;
 
@@ -829,8 +893,8 @@
         tcColor: '#dc2626',
         pcColor: '#0284c7',
         perpColor: '#0284c7',
-        plumbColor: '#d97706',
-        dotColor: '#7c3aed',
+        plumbColor: '#92400e',
+        dotColor: '#9333ea',
         vertPantoColor: '#9333ea',
         seDatumColor: '#64748b',
         pantoStroke: '#0f172a',
@@ -1016,19 +1080,22 @@
         const seMidY = (highRailY + lowRailY) / 2;
         const labelX = isLeftHigh ? dimX - 10 : dimX + 10;
         const anchor = isLeftHigh ? 'end' : 'start';
-        const triX = isLeftHigh ? labelX - 78 : labelX + 78;
+        // Place the triangle beside the actual width of the Se text, so longer values never reach it
+        const seTextW = `Se = ${calc.effectiveSe} mm`.length * 7.2;
+        const triX = isLeftHigh ? labelX - seTextW - 24 : labelX + seTextW + 24;
+        const seTextY = seMidY + 18;
 
         layers.track.appendChild(svgEl('polygon', {
           points: isLeftHigh
-            ? `${triX},${seMidY + 5} ${triX + 16},${seMidY + 5} ${triX + 16},${seMidY - 5}`
-            : `${triX},${seMidY + 5} ${triX - 16},${seMidY + 5} ${triX - 16},${seMidY - 5}`,
+            ? `${triX},${seTextY} ${triX + 16},${seTextY} ${triX + 16},${seTextY - 9}`
+            : `${triX},${seTextY} ${triX - 16},${seTextY} ${triX - 16},${seTextY - 9}`,
           fill: 'none',
           stroke: '#e11d48',
           'stroke-width': '1.4'
         }));
 
         layers.track.appendChild(svgEl('text', {
-          x: labelX, y: seMidY + 4, 'text-anchor': anchor,
+          x: labelX, y: seTextY, 'text-anchor': anchor,
           fill: '#e11d48', 'font-family': 'JetBrains Mono, monospace', 'font-size': '12', 'font-weight': '700'
         }, `Se = ${calc.effectiveSe} mm`));
       }
@@ -1198,7 +1265,7 @@
       }));
       layers.panto.appendChild(svgEl('text', {
         x: cwX - 8, y: cwGaugeY - 10, 'text-anchor': 'end',
-        fill: pal.plumbColor, 'font-family': 'JetBrains Mono, monospace', 'font-size': '12.5', 'font-weight': '800'
+        fill: '#334155', 'font-family': 'JetBrains Mono, monospace', 'font-size': '12.5', 'font-weight': '800'
       }, 'Cw'));
 
       // DIMENSIONS
@@ -1211,7 +1278,7 @@
           tcX, pcZeroX, topDimY1,
           tcTopY + 10, pcZeroY - 8,
           `Sd = ${calc.sdRounded} mm`,
-          pal.pcColor,
+          '#4d7c0f',
           'arrowBlueStart', 'arrowBlueEnd',
           -7, bp
         );
@@ -1222,7 +1289,7 @@
         pcZeroX, cwX, topDimY2,
         pcZeroY - 12, cwCenterY - 8,
         `STAGGER = ${fmtSigned(calc.existingStagger)} mm`,
-        '#059669',
+        '#065f46',
         'arrowEmeraldStart', 'arrowEmeraldEnd',
         -7, bp
       );
@@ -1248,7 +1315,7 @@
           tcX, pcProjRailX, botDimY2,
           railMidY + 6, pcProjRailY + 6,
           `Sd = ${calc.sdRounded} mm`,
-          pal.pcColor,
+          '#4d7c0f',
           'arrowBlueStart', 'arrowBlueEnd',
           -6, bp
         );
@@ -1259,40 +1326,246 @@
         pcProjRailX, cwX, calc.effectiveSe > 0 ? botDimY3 : botDimY2,
         pcProjRailY + 6, cwGaugeY + 28,
         `EXISTING STAGGER = ${fmtSigned(calc.existingStagger)} mm`,
-        '#059669',
+        '#065f46',
         'arrowEmeraldStart', 'arrowEmeraldEnd',
         -6, bp
       );
 
-      // Vertical Contact Wire Height
-      const hcwDimX = 92;
-      layers.dims.appendChild(svgEl('line', {
-        x1: hcwDimX - 6, y1: cwCenterY, x2: cwX - 16, y2: cwCenterY,
-        stroke: pal.muted, 'stroke-width': '1', 'stroke-dasharray': '4 4'
-      }));
-      layers.dims.appendChild(svgEl('line', {
-        x1: hcwDimX - 6, y1: railMidY, x2: leftRailX - 24, y2: railMidY,
-        stroke: pal.muted, 'stroke-width': '1', 'stroke-dasharray': '4 4'
-      }));
-      layers.dims.appendChild(svgEl('line', {
-        x1: hcwDimX, y1: cwCenterY, x2: hcwDimX, y2: railMidY,
-        stroke: pal.ink, 'stroke-width': '1.6',
-        'marker-start': 'url(#arrowStart)', 'marker-end': 'url(#arrowEnd)'
-      }));
+      // Vertical dimensions with exact reference lines; two-line value boxes placed in free space
+      const wireBottomY = cwCenterY + wireRadius;
+      const colHcwMin = '#db2777';
+      const colDhCw = '#4338ca';
+      const colCos = '#0d9488';
+      const xHcwMeas = 170;
+      const xHcwMin = 330;
+      const xDhCw = cwX - 34;
+      const xCos = pcZeroX + 26;
 
-      const hcwMidY = (cwCenterY + railMidY) / 2;
-      layers.dims.appendChild(svgEl('rect', {
-        x: hcwDimX - 48, y: hcwMidY - 18, width: 96, height: 34, rx: 4,
-        fill: pal.boxBg, stroke: pal.boxBorder, 'stroke-width': '1'
+      const refLine = (x1, y1, x2, y2, col) => layers.dims.appendChild(svgEl('line', {
+        x1, y1, x2, y2, stroke: col, 'stroke-width': '1', 'stroke-dasharray': '3 3', 'stroke-opacity': '0.9'
       }));
-      layers.dims.appendChild(svgEl('text', {
-        x: hcwDimX, y: hcwMidY - 3, 'text-anchor': 'middle',
-        fill: pal.ink, 'font-family': 'JetBrains Mono, monospace', 'font-size': '11', 'font-weight': '700'
-      }, `Hcw = ${state.hcw}`));
-      layers.dims.appendChild(svgEl('text', {
-        x: hcwDimX, y: hcwMidY + 11, 'text-anchor': 'middle',
-        fill: pal.muted, 'font-family': 'JetBrains Mono, monospace', 'font-size': '10'
-      }, `(${(state.hcw / 1000).toFixed(2)} m)`));
+      const leaderLine = (x1, y1, x2, y2, col) => layers.dims.appendChild(svgEl('line', {
+        x1, y1, x2, y2, stroke: col, 'stroke-width': '1', 'stroke-dasharray': '2 2'
+      }));
+      const arrowAt = (x, tipY, tipIsBottom, col) => {
+        const baseY = tipIsBottom ? tipY - 6 : tipY + 6;
+        layers.dims.appendChild(svgEl('polygon', {
+          points: `${x - 3.5},${baseY} ${x + 3.5},${baseY} ${x},${tipY}`, fill: col
+        }));
+      };
+      const vDim = (x, yTop, yBot, col) => {
+        layers.dims.appendChild(svgEl('line', { x1: x, y1: yTop, x2: x, y2: yBot, stroke: col, 'stroke-width': '1.6' }));
+        arrowAt(x, yTop, false, col);
+        arrowAt(x, yBot, true, col);
+      };
+      // Two-line value box with top-left corner at (x, y)
+      const twoLineBox = (x, y, line1, line2, col, muted, centered) => {
+        const w = Math.max(line1.length, line2.length) * 6.4 + 12;
+        const bx = centered ? x - w / 2 : x;
+        layers.dims.appendChild(svgEl('rect', {
+          x: bx, y: y, width: w, height: 34, rx: 4,
+          fill: bp ? '#0b192c' : '#ffffff', 'fill-opacity': '0.95', stroke: col, 'stroke-width': '1'
+        }));
+        layers.dims.appendChild(svgEl('text', {
+          x: bx + 6, y: y + 14, fill: col,
+          'font-family': 'JetBrains Mono, monospace', 'font-size': '10.5', 'font-weight': '800'
+        }, line1));
+        layers.dims.appendChild(svgEl('text', {
+          x: bx + 6, y: y + 28, fill: muted || col,
+          'font-family': 'JetBrains Mono, monospace', 'font-size': '10', 'font-weight': '700'
+        }, line2));
+        return w;
+      };
+
+      // Animation: shadow line pivots about Cw between Hcw(measured) (vertical) and parallel to P℄ axis
+      // Speed 2.5°/s, with a pause at each end (Hcw(measured) alignment and P℄ axis alignment)
+      if (window.__ohePivotRaf) cancelAnimationFrame(window.__ohePivotRaf);
+      const pivotLen = cwGaugeY - wireBottomY;
+      const pivotCol = bp ? '#d97706' : '#020617';
+      const pivotLine = svgEl('line', {
+        x1: cwX, y1: cwGaugeY, x2: cwX, y2: wireBottomY,
+        stroke: pivotCol, 'stroke-width': '1.1',
+        'stroke-dasharray': '5 3'
+      });
+      layers.dims.appendChild(pivotLine);
+
+      // Live vertical measurement from the moving tip down to the P℄ plane (level of 0 of P℄)
+      const liveDim = svgEl('line', {
+        x1: cwX, y1: wireBottomY, x2: cwX, y2: wireBottomY,
+        stroke: pivotCol, 'stroke-width': '1.1'
+      });
+      const liveArrowTop = svgEl('polygon', { fill: pivotCol });
+      const liveArrowBot = svgEl('polygon', { fill: pivotCol });
+      const liveLabelBg = svgEl('rect', {
+        height: 16, rx: 3, fill: bp ? '#0b192c' : '#ffffff', 'fill-opacity': '0.95',
+        stroke: pivotCol, 'stroke-width': '1'
+      });
+      const liveLabel = svgEl('text', {
+        fill: pivotCol, 'font-family': 'JetBrains Mono, monospace', 'font-size': '10', 'font-weight': '800'
+      }, '');
+      [liveDim, liveArrowTop, liveArrowBot, liveLabelBg, liveLabel].forEach((el) => layers.dims.appendChild(el));
+
+      // Live Δcos θ step: segment along the shadow line from the pan-plane point to the full-length tip
+      const cosLine = svgEl('line', { stroke: colCos, 'stroke-width': '1.6' });
+      const cosArrowA = svgEl('polygon', { fill: colCos });
+      const cosArrowB = svgEl('polygon', { fill: colCos });
+      const cosLabelBg = svgEl('rect', {
+        height: 16, rx: 3, fill: bp ? '#0b192c' : '#ffffff', 'fill-opacity': '0.95',
+        stroke: colCos, 'stroke-width': '1'
+      });
+      const cosLabel = svgEl('text', {
+        fill: colCos, 'font-family': 'JetBrains Mono, monospace', 'font-size': '10', 'font-weight': '800'
+      }, '');
+      const cosLeader = svgEl('line', { stroke: colCos, 'stroke-width': '1', 'stroke-dasharray': '2 2' });
+      [cosLeader, cosLine, cosArrowA, cosArrowB, cosLabelBg, cosLabel].forEach((el) => layers.dims.appendChild(el));
+
+      // Pan plane: parallel to the inclined rail plane, through the centre of the P℄ 0 point
+      const panDirX = Math.cos(tiltAngle), panDirY = Math.sin(tiltAngle);
+      const panNX = Math.sin(tiltAngle), panNY = -Math.cos(tiltAngle);
+      // Plane passes through the centre of the P℄ 0 point (white circle)
+      const panX0 = pcZeroX, panY0 = pcZeroY;
+      const panPerpPx = (panX0 - cwX) * panNX + (panY0 - cwGaugeY) * panNY;
+      layers.dims.appendChild(svgEl('line', {
+        x1: (panX0 - 220 * panDirX).toFixed(2), y1: (panY0 - 220 * panDirY).toFixed(2),
+        x2: (panX0 + 220 * panDirX).toFixed(2), y2: (panY0 + 220 * panDirY).toFixed(2),
+        stroke: pal.muted, 'stroke-width': '1', 'stroke-dasharray': '2 4', 'stroke-opacity': '0.7'
+      }));
+      const pxPerMmDraw = pivotLen / state.hcw;
+      const pivotAmp = Math.abs(tiltAngle);
+      const pivotSgn = Math.sign(tiltAngle) || 1;
+      const pivotSpeed = (2.5 * Math.PI) / 180;
+      const pivotHold = 1.5;
+      const pivotTravel = pivotAmp / pivotSpeed;
+      const pivotPeriod = 2 * (pivotTravel + pivotHold);
+      const pivotT0 = performance.now();
+
+      const updateLiveDim = (tipX, tipY, a) => {
+        // Length from fixed Cw along the swinging shadow line until it meets the pan plane.
+        // Pan plane: parallel to the inclined rail plane at perpendicular height Hcw × cos θ.
+        // Length = Hcw × cos θ / cos(θ − φ), φ = true swing angle from vertical.
+        const trueRad = (calc.trueAngleDeg * Math.PI) / 180;
+        const phiTrue = pivotAmp ? a * (trueRad / pivotAmp) : 0;
+        const perpMm = state.hcw * Math.cos(trueRad);
+        const lenMm = perpMm / Math.cos(trueRad - phiTrue);
+        const distMm = lenMm;
+
+        // Drawn direction of the shadow line from Cw (same as the swing)
+        const ux = Math.sin(a) * pivotSgn;
+        const uy = -Math.cos(a);
+        const lenPx = panPerpPx / Math.cos(tiltAngle - pivotSgn * a);
+        const topX = cwX + lenPx * ux;
+        const topY = cwGaugeY + lenPx * uy;
+
+        liveDim.setAttribute('x1', cwX.toFixed(2));
+        liveDim.setAttribute('y1', cwGaugeY.toFixed(2));
+        liveDim.setAttribute('x2', topX.toFixed(2));
+        liveDim.setAttribute('y2', topY.toFixed(2));
+
+        const arrow = (x, y, dx, dy) => {
+          const bx = x - 6 * dx, by = y - 6 * dy;
+          const px = -dy, py = dx;
+          return `${x.toFixed(2)},${y.toFixed(2)} ${(bx + 3.5 * px).toFixed(2)},${(by + 3.5 * py).toFixed(2)} ${(bx - 3.5 * px).toFixed(2)},${(by - 3.5 * py).toFixed(2)}`;
+        };
+        liveArrowTop.setAttribute('points', arrow(topX, topY, ux, uy));
+        liveArrowBot.setAttribute('points', arrow(cwX, cwGaugeY, -ux, -uy));
+
+        const text = `Cw to pan plane = ${distMm.toFixed(1)} mm`;
+        const w = text.length * 6.4 + 10;
+        const midX = (cwX + topX) / 2;
+        const midY = (cwGaugeY + topY) / 2;
+        liveLabelBg.setAttribute('x', (midX + 12).toFixed(2));
+        liveLabelBg.setAttribute('y', (midY - 8).toFixed(2));
+        liveLabelBg.setAttribute('width', w.toFixed(2));
+        liveLabel.setAttribute('x', (midX + 17).toFixed(2));
+        liveLabel.setAttribute('y', (midY + 3).toFixed(2));
+        liveLabel.textContent = text;
+
+        // Live Δcos θ step = Hcw(measured) − length to pan plane (0 at vertical, cosine step at parallel)
+        const cosMm = state.hcw - lenMm;
+        const cosTipX = cwX + pivotLen * ux;
+        const cosTipY = cwGaugeY + pivotLen * uy;
+        // Marking offset to one side of the shadow line so the dotted line stays visible
+        const OFF = 12;
+        const offX = -uy * OFF, offY = ux * OFF;
+        const aX = topX + offX, aY = topY + offY;
+        const bX = cosTipX + offX, bY = cosTipY + offY;
+        cosLine.setAttribute('x1', aX.toFixed(2));
+        cosLine.setAttribute('y1', aY.toFixed(2));
+        cosLine.setAttribute('x2', bX.toFixed(2));
+        cosLine.setAttribute('y2', bY.toFixed(2));
+        cosArrowA.setAttribute('points', arrow(aX, aY, -ux, -uy));
+        cosArrowB.setAttribute('points', arrow(bX, bY, ux, uy));
+        // Label pulled aside, with a dotted pointer to the marking
+        const cosText = `Δcos(θ) step(calculated) = ${cosMm.toFixed(1)} mm`;
+        const cosW = cosText.length * 6.4 + 10;
+        const cMidX = (aX + bX) / 2;
+        const cMidY = (aY + bY) / 2;
+        // Fixed slot above and to the right of the P℄ 0 point, clear of the '0 (P℄)' text, the P℄ axis and the beam
+        const labelX = pcZeroX + 40;
+        const labelY = pcZeroY - 50;
+        cosLeader.setAttribute('x1', cMidX.toFixed(2));
+        cosLeader.setAttribute('y1', cMidY.toFixed(2));
+        cosLeader.setAttribute('x2', labelX.toFixed(2));
+        cosLeader.setAttribute('y2', (labelY + 8).toFixed(2));
+        cosLabelBg.setAttribute('x', labelX.toFixed(2));
+        cosLabelBg.setAttribute('y', labelY.toFixed(2));
+        cosLabelBg.setAttribute('width', cosW.toFixed(2));
+        cosLabel.setAttribute('x', (labelX + 5).toFixed(2));
+        cosLabel.setAttribute('y', (labelY + 11).toFixed(2));
+        cosLabel.textContent = cosText;
+      };
+
+      const pivotStep = (now) => {
+        if (!pivotAmp) return;
+        const t = ((now - pivotT0) / 1000) % pivotPeriod;
+        let a;
+        if (t < pivotTravel) {
+          a = pivotAmp * (t / pivotTravel);
+        } else if (t < pivotTravel + pivotHold) {
+          a = pivotAmp;
+        } else if (t < 2 * pivotTravel + pivotHold) {
+          a = pivotAmp * (1 - (t - pivotTravel - pivotHold) / pivotTravel);
+        } else {
+          a = 0;
+        }
+        const tipX = cwX + pivotLen * Math.sin(a) * pivotSgn;
+        const tipY = cwGaugeY - pivotLen * Math.cos(a);
+        pivotLine.setAttribute('x2', tipX.toFixed(2));
+        pivotLine.setAttribute('y2', tipY.toFixed(2));
+        updateLiveDim(tipX, tipY, a);
+        window.__ohePivotRaf = requestAnimationFrame(pivotStep);
+      };
+      window.__ohePivotRaf = requestAnimationFrame(pivotStep);
+
+      // Hcw(measured): bottom of contact wire down to Cw
+      refLine(cwX, wireBottomY, xHcwMeas, wireBottomY, pal.muted);
+      refLine(cwX, cwGaugeY, xHcwMeas, cwGaugeY, pal.muted);
+      vDim(xHcwMeas, wireBottomY, cwGaugeY, pal.ink);
+      const hcwMidY = (wireBottomY + cwGaugeY) / 2;
+      twoLineBox(xHcwMeas, hcwMidY - 36, 'Hcw(measured)', `= ${state.hcw} mm`, pal.ink, pal.muted, true);
+
+      // Derived values
+      const dhMmDraw = Math.abs(state.mVal) * Math.tan((calc.trueAngleDeg * Math.PI) / 180);
+      const hcwMinDraw = (state.hcw + dhMmDraw).toFixed(1);
+      const cosStepDraw = (state.hcw * (1 - Math.cos((calc.trueAngleDeg * Math.PI) / 180))).toFixed(1);
+
+      // Hcw min.(calculated): bottom of contact wire down to T℄ level, offset beside Hcw(measured)
+      refLine(cwX, wireBottomY, xHcwMin, wireBottomY, colHcwMin);
+      refLine(tcX, railMidY, xHcwMin, railMidY, colHcwMin);
+      vDim(xHcwMin, wireBottomY, railMidY, colHcwMin);
+      const hcwMinMidY = (wireBottomY + railMidY) / 2;
+      twoLineBox(xHcwMin, hcwMinMidY + 4, 'Hcw min.(calculated)', `= ${hcwMinDraw} mm`, colHcwMin, null, true);
+
+      // Δh Cw(calculated): Cw to T℄ level
+      refLine(cwX, cwGaugeY, xDhCw, cwGaugeY, colDhCw);
+      refLine(tcX, railMidY, xDhCw, railMidY, colDhCw);
+      vDim(xDhCw, cwGaugeY, railMidY, colDhCw);
+      twoLineBox(8, 598, 'Δh Cw(calculated)', `= ${dhMmDraw.toFixed(1)} mm`, colDhCw);
+      const dhBoxRight = 8 + 'Δh Cw(calculated)'.length * 6.4 + 12;
+      leaderLine(dhBoxRight, 615, xDhCw, (cwGaugeY + railMidY) / 2, colDhCw);
+
+      // Cosine step (4b): bottom of contact wire to 0 of P℄
+
 
             // CALCULATED H_PCL ALONG THE INCLINED P℄ AXIS (OFFSET TOWARDS HIGHER RAIL SIDE)
       const pclDimGroup = svgEl('g');
@@ -1332,17 +1605,17 @@
       // Label at midpoint
       const pclMidX = (dimStartX + dimEndX) / 2;
       const pclMidY = (dimStartY + dimEndY) / 2;
-      const pclLabel = `H_PCL (Cal. Hcw) = ${calc.hPclMm} mm`;
+      const pclLabel = `Hcw geo/design(calculated) = ${calc.hPclMm} mm`;
       const pclBoxW = pclLabel.length * 7.2 + 12;
       const pclLabelX = pclMidX + 12; // beside the purple line, on the free side
 
       pclDimGroup.appendChild(svgEl('rect', {
-        x: pclLabelX, y: pclMidY - 10, width: pclBoxW, height: 18, rx: 3,
+        x: pclLabelX, y: pclMidY + 16, width: pclBoxW, height: 18, rx: 3,
         fill: bp ? '#0b192c' : '#ffffff', 'fill-opacity': '0.95',
         stroke: pal.vertPantoColor, 'stroke-width': '1'
       }));
       pclDimGroup.appendChild(svgEl('text', {
-        x: pclLabelX + 6, y: pclMidY + 3, 'text-anchor': 'start',
+        x: pclLabelX + 6, y: pclMidY + 29, 'text-anchor': 'start',
         fill: pal.vertPantoColor, 'font-family': 'JetBrains Mono, monospace', 'font-size': '10.5', 'font-weight': '800'
       }, pclLabel));
 
@@ -1367,18 +1640,18 @@
         fill: pal.boxBg, stroke: pal.boxBorder, 'stroke-width': '1.2'
       }));
       layers.title.appendChild(svgEl('text', {
-        x: 26, y: 670, fill: pal.pcColor,
+        x: 26, y: 670, fill: '#4d7c0f',
         'font-family': 'JetBrains Mono, monospace', 'font-size': '11', 'font-weight': '700'
       }, `Sd = (${state.hcw}×${calc.effectiveSe})/${state.gauge} = ${calc.sdRounded} mm`));
       layers.title.appendChild(svgEl('text', {
-        x: 26, y: 690, fill: '#059669',
+        x: 26, y: 690, fill: '#065f46',
         'font-family': 'JetBrains Mono, monospace', 'font-size': '11.5', 'font-weight': '800'
       }, `STAGGER = (${fmtSigned(state.mVal)}) ${calc.operationSign} ${calc.sdRounded} = ${fmtSigned(calc.existingStagger)} mm`));
 
       const tbW = 365;
       const tbH = 74;
       const tbX = 1000 - tbW - 16;
-      const tbY = 720 - tbH - 16;
+      const tbY = 760 - tbH - 16;
 
       layers.title.appendChild(svgEl('rect', {
         x: tbX, y: tbY, width: tbW, height: tbH, rx: 4,
@@ -1586,7 +1859,10 @@
       els.btnDownloadPNG.addEventListener('click', () => {
         try {
           const serializer = new XMLSerializer();
+          const __savedView = window.__cadGetView ? window.__cadGetView() : null;
+          if (window.__cadResetView) window.__cadResetView();
           const svgStr = serializer.serializeToString(els.cadSvg);
+          if (__savedView && window.__cadRestoreView) window.__cadRestoreView(__savedView);
           const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
           const url = URL.createObjectURL(svgBlob);
           const img = new Image();
@@ -1657,6 +1933,77 @@
     deferredPrompt = null;
     installBtn.style.display = "none";
   });
+</script>
+<script>
+(function () {
+  const wrap = document.getElementById('canvasWrapper');
+  const svg = document.getElementById('cadSvg');
+  if (!wrap || !svg) return;
+  const FULL = { x: 0, y: 0, w: 1000, h: 760 };
+  const MIN_W = 125;
+  let vb = { ...FULL };
+  let drag = null;
+
+  function apply() {
+    svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  }
+  // Convert a client point to drawing coordinates, allowing for letterboxing
+  function toSvg(clientX, clientY) {
+    const r = svg.getBoundingClientRect();
+    const scale = Math.min(r.width / vb.w, r.height / vb.h);
+    const offX = (r.width - vb.w * scale) / 2;
+    const offY = (r.height - vb.h * scale) / 2;
+    return {
+      x: vb.x + (clientX - r.left - offX) / scale,
+      y: vb.y + (clientY - r.top - offY) / scale,
+      scale
+    };
+  }
+  function zoomAt(clientX, clientY, factor) {
+    const newW = Math.min(FULL.w, Math.max(MIN_W, vb.w * factor));
+    const k = newW / vb.w;
+    const p = toSvg(clientX, clientY);
+    vb = { x: p.x - (p.x - vb.x) * k, y: p.y - (p.y - vb.y) * k, w: newW, h: vb.h * k };
+    apply();
+  }
+  function zoomCentre(factor) {
+    const r = svg.getBoundingClientRect();
+    zoomAt(r.left + r.width / 2, r.top + r.height / 2, factor);
+  }
+  function reset() { vb = { ...FULL }; apply(); }
+
+  wrap.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 0.85 : 1 / 0.85);
+  }, { passive: false });
+
+  wrap.addEventListener('pointerdown', (e) => {
+    if (vb.w >= FULL.w) return;
+    drag = { x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y };
+    wrap.setPointerCapture(e.pointerId);
+    wrap.style.cursor = 'grabbing';
+  });
+  wrap.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const scale = toSvg(e.clientX, e.clientY).scale;
+    vb.x = drag.vx - (e.clientX - drag.x) / scale;
+    vb.y = drag.vy - (e.clientY - drag.y) / scale;
+    apply();
+  });
+  const endDrag = () => { drag = null; wrap.style.cursor = ''; };
+  wrap.addEventListener('pointerup', endDrag);
+  wrap.addEventListener('pointercancel', endDrag);
+  wrap.addEventListener('dblclick', reset);
+
+  document.getElementById('zoomIn').addEventListener('click', () => zoomCentre(0.8));
+  document.getElementById('zoomOut').addEventListener('click', () => zoomCentre(1.25));
+  document.getElementById('zoomReset').addEventListener('click', reset);
+
+  // Used by the export code so PNG/PDF always show the full drawing
+  window.__cadResetView = reset;
+  window.__cadRestoreView = (v) => { vb = v; apply(); };
+  window.__cadGetView = () => ({ ...vb });
+})();
 </script>
 </body>
 </html>
