@@ -1868,10 +1868,6 @@
           showToast('Preparing long screenshot…');
           const svgStr = window.__cadSnapshotSVG();
           await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
-          const svgRect = els.cadSvg.getBoundingClientRect();
-          // Give the drawing an explicit size so the image is drawn at the same proportions as on the page
-          const sizedSvg = svgStr.replace(/^<svg([^>]*)>/, (m, attrs) => '<svg' + attrs.replace(/\s(width|height)="[^"]*"/g, '') + ' width="' + svgRect.width + '" height="' + svgRect.height + '">');
-          const svgUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sizedSvg);
           const canvas = await window.html2canvas(document.documentElement, {
             scale: 2,
             backgroundColor: '#ffffff',
@@ -1881,10 +1877,19 @@
             scrollX: 0,
             scrollY: 0,
             onclone: (doc) => {
-              // Copy the current input values into the cloned page, so the numbers appear in the image
+              // Lay the page out as a single column, so the long image has no empty side column
+              const main = doc.querySelector('main');
+              if (main) main.style.gridTemplateColumns = '1fr';
+              doc.querySelectorAll('main > section').forEach((el) => {
+                el.style.gridColumn = '1 / -1';
+                el.style.position = 'static';
+                el.style.height = 'auto';
+                el.style.alignSelf = 'auto';
+              });
+
+              // Copy the current input values into the cloned page, shown as styled text so they are not clipped
               const liveInputs = document.querySelectorAll('input, select');
               const cloneInputs = doc.querySelectorAll('input, select');
-              // Text boxes are shown as styled text so the numbers are not clipped in the image
               const keep = ['font-family','font-size','font-weight','color','background-color','border-top','border-right','border-bottom','border-left','border-radius','padding-top','padding-right','padding-bottom','padding-left','box-sizing','width','height','text-align'];
               cloneInputs.forEach((el, i) => {
                 const src = liveInputs[i];
@@ -1898,16 +1903,23 @@
                 box.textContent = src.value;
                 el.replaceWith(box);
               });
+
+              // Replace the live drawing with the fixed-position snapshot, sized to the single-column width
+              const wrap = doc.getElementById('canvasWrapper');
               const live = doc.getElementById('cadSvg');
-              if (live) {
+              if (wrap && live) {
+                const w = Math.round(wrap.getBoundingClientRect().width);
+                const h = Math.round(w * 760 / 1000);
+                wrap.style.height = h + 'px';
+                wrap.style.minHeight = h + 'px';
+                const sized = svgStr.replace(/^<svg([^>]*)>/, (m, attrs) => '<svg' + attrs.replace(/\s(width|height)="[^"]*"/g, '') + ' width="' + w + '" height="' + h + '">');
                 const img = doc.createElement('img');
-                img.src = svgUrl;
-                img.style.width = svgRect.width + 'px';
-                img.style.height = svgRect.height + 'px';
+                img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sized);
+                img.style.width = w + 'px';
+                img.style.height = h + 'px';
                 img.style.display = 'block';
                 live.replaceWith(img);
               }
-              doc.querySelectorAll('.lg\\:sticky').forEach((el) => { el.style.position = 'static'; el.style.height = 'auto'; });
               doc.querySelectorAll('#zoomIn, #zoomOut, #zoomReset, #btnDownloadLong, #btnDownloadPDF, #btnDownloadPNG, #toastBox').forEach((el) => el.remove());
             }
           });
