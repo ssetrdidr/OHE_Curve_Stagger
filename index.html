@@ -140,6 +140,7 @@
           Reset Bheema Bridge
         </button>
 
+        <button id="btnDownloadLong" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition shadow-sm">Export Long screenshot</button>
         <button id="btnDownloadPDF" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition shadow">
           Export PDF
         </button>
@@ -525,6 +526,7 @@
       tiltScaleLabel: document.getElementById('tiltScaleLabel'),
       btnResetPreset: document.getElementById('btnResetPreset'),
       btnDownloadPDF: document.getElementById('btnDownloadPDF'),
+      btnDownloadLong: document.getElementById('btnDownloadLong'),
       btnDownloadPNG: document.getElementById('btnDownloadPNG'),
       toastBox: document.getElementById('toastBox')
     };
@@ -1809,21 +1811,22 @@
           const toolbar = pageClone.querySelector('header .flex.flex-wrap.items-center.gap-2:last-child');
           if (toolbar) toolbar.remove();
 
+          const __pxW = document.documentElement.clientWidth;
+          const __pxH = Math.ceil(document.documentElement.scrollHeight);
           const printCss = `
             <style>
-              @page { size: A4; margin: 6mm; }
+              @page { size: ${__pxW}px ${__pxH}px; margin: 0; }
               html, body {
-                width: 100% !important;
-                height: auto !important;
+                width: ${__pxW}px !important;
+                height: ${__pxH}px !important;
                 min-height: 0 !important;
-                overflow: visible !important;
+                overflow: hidden !important;
                 background: #fff !important;
+                margin: 0 !important;
               }
-              body {
-                transform: scale(0.72);
-                transform-origin: top left;
-                width: 138.9% !important;
-              }
+              .lg\\:sticky { position: static !important; }
+              .lg\\:h-\\[calc\\(100vh-1\\.5rem\\)\\] { height: auto !important; }
+              .lg\\:min-h-0 { min-height: 0 !important; }
               main { gap: 10px !important; }
               .min-h-\[540px\], .sm\:min-h-\[620px\] { min-height: 460px !important; }
               * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -1849,6 +1852,59 @@
           showToast('Opening single-page PDF export…');
         } catch (err) {
           showToast('PDF export failed.');
+        }
+      });
+
+
+      // Long screenshot: the whole webpage in one PNG, with the drawing at the fixed parallel position
+      const loadScriptOnce = (src) => new Promise((resolve, reject) => {
+        if (window.html2canvas) return resolve();
+        const sc = document.createElement('script');
+        sc.src = src; sc.onload = resolve; sc.onerror = reject;
+        document.head.appendChild(sc);
+      });
+      els.btnDownloadLong.addEventListener('click', async () => {
+        try {
+          showToast('Preparing long screenshot…');
+          const svgStr = window.__cadSnapshotSVG();
+          await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+          const svgRect = els.cadSvg.getBoundingClientRect();
+          const svgUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+          const canvas = await window.html2canvas(document.documentElement, {
+            scale: 2,
+            backgroundColor: '#ffffff',
+            useCORS: true,
+            windowWidth: document.documentElement.clientWidth,
+            windowHeight: document.documentElement.scrollHeight,
+            scrollX: 0,
+            scrollY: 0,
+            onclone: (doc) => {
+              const live = doc.getElementById('cadSvg');
+              if (live) {
+                const img = doc.createElement('img');
+                img.src = svgUrl;
+                img.style.width = svgRect.width + 'px';
+                img.style.height = svgRect.height + 'px';
+                img.style.display = 'block';
+                live.replaceWith(img);
+              }
+              doc.querySelectorAll('.lg\\:sticky').forEach((el) => { el.style.position = 'static'; el.style.height = 'auto'; });
+              doc.querySelectorAll('#zoomIn, #zoomOut, #zoomReset, #btnDownloadLong, #btnDownloadPDF, #btnDownloadPNG, #toastBox').forEach((el) => el.remove());
+            }
+          });
+          canvas.toBlob((blob) => {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'OHE_Stagger_257-03_long_screenshot.png';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+            showToast('Long screenshot saved.');
+          }, 'image/png');
+        } catch (err) {
+          showToast('Long screenshot failed. Check your internet connection and try again.');
         }
       });
 
@@ -1998,6 +2054,15 @@
   document.getElementById('zoomReset').addEventListener('click', reset);
 
   // Used by the export code so PNG/PDF always show the full drawing
+  window.__cadSnapshotSVG = () => {
+    const saved = { ...vb };
+    reset();
+    window.__cadPinParallel(true);
+    const str = new XMLSerializer().serializeToString(svg);
+    window.__cadPinParallel(false);
+    vb = saved; apply();
+    return str;
+  };
   window.__cadPinParallel = (on) => {
     window.__ohePinParallel = on;
     if (window.__renderAll) window.__renderAll();
