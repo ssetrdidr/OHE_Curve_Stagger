@@ -1786,6 +1786,7 @@
             : 'gauge-btn py-1.5 px-2.5 rounded-lg text-xs font-mono font-semibold border transition bg-white border-slate-300 text-slate-600 hover:bg-slate-50';
         });
 
+        if (window.__cadResetView) window.__cadResetView();
         renderAll();
         showToast('Restored Bheema Bridge UP Line Mast 257/03 preset.');
       });
@@ -1803,17 +1804,36 @@
           if (window.__cadResetView) window.__cadResetView();
           window.__cadPinParallel(true);
           const pageClone = document.documentElement.cloneNode(true);
-          // Print layout: inputs | calculation | drawing, left to right, for readable printing
+          // Print layout (A4 portrait, two columns): left = inputs and calculation; right = drawing, Step 4, safety note
           const pClLeft = pageClone.querySelector('main > section.lg\\:col-span-4');
-          if (pClLeft) {
-            const kids = [...pClLeft.children];
-            const idx = kids.findIndex((k) => /STEP-BY-STEP/i.test(k.textContent));
-            if (idx > 0) {
-              const col2 = document.createElement('div');
-              col2.style.cssText = 'display:flex;flex-direction:column;gap:12px;min-width:0;';
-              kids.slice(idx).forEach((k) => col2.appendChild(k));
-              pClLeft.after(col2);
+          const pRight = pageClone.querySelector('main > section.lg\\:col-span-8');
+          if (pClLeft && pRight) {
+            const step4Head = [...pClLeft.querySelectorAll('strong')].find((x) => /Step 4:/.test(x.textContent));
+            const step1Head = [...pClLeft.querySelectorAll('strong')].find((x) => /Step 1:/.test(x.textContent));
+            // The Step 4 card is the child of the steps container (shared with Step 1) that holds the Step 4 heading
+            let step4Card = null;
+            if (step1Head && step4Head) {
+              const anc1 = new Set();
+              for (let n = step1Head; n; n = n.parentElement) anc1.add(n);
+              let common = step4Head;
+              while (common && !anc1.has(common)) common = common.parentElement;
+              if (common) {
+                step4Card = step4Head;
+                while (step4Card && step4Card.parentElement !== common) step4Card = step4Card.parentElement;
+              }
             }
+            // The safety note is a card inside the calculation section; find the child of that section which holds it
+            const calcSec = [...pClLeft.children].find((k) => /STEP-BY-STEP/.test(k.textContent)) || null;
+            const safetyHead = [...pClLeft.querySelectorAll('strong')].find((x) => /Safety Protocol:/.test(x.textContent));
+            let safetyTop = safetyHead || null;
+            while (safetyTop && calcSec && safetyTop.parentElement !== calcSec) safetyTop = safetyTop.parentElement;
+            if (!calcSec || !safetyTop || safetyTop.parentElement !== calcSec) safetyTop = null;
+            const col2 = document.createElement('div');
+            col2.style.cssText = 'display:flex;flex-direction:column;gap:12px;min-width:0;';
+            col2.appendChild(pRight);
+            if (step4Card) col2.appendChild(step4Card);
+            if (safetyTop) col2.appendChild(safetyTop);
+            pClLeft.after(col2);
           }
           window.__cadPinParallel(false);
           if (__pdfView && window.__cadRestoreView) window.__cadRestoreView(__pdfView);
@@ -1823,7 +1843,7 @@
           const toolbar = pageClone.querySelector('header .flex.flex-wrap.items-center.gap-2:last-child');
           if (toolbar) toolbar.remove();
 
-          const __pxW = 1440;
+          const __pxW = 1000;
           const __pxH = 1000;
           const printCss = `
             <style>
@@ -1839,7 +1859,7 @@
               .lg\\:sticky { position: static !important; }
               .lg\\:h-\\[calc\\(100vh-1\\.5rem\\)\\] { height: auto !important; }
               .lg\\:min-h-0 { min-height: 0 !important; }
-              main { display: grid !important; grid-template-columns: 1fr 1fr 1.3fr !important; gap: 12px !important; align-items: start !important; }
+              main { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 12px !important; align-items: start !important; }
               main > * { grid-column: auto !important; min-width: 0 !important; }
               .min-h-\[540px\], .sm\:min-h-\[620px\] { min-height: 460px !important; }
               * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -1857,13 +1877,13 @@
 
           printWin.onload = () => {
             setTimeout(() => {
-              // Default paper: A3 landscape, with the whole page scaled to fit one sheet
+              // Default paper: A4 portrait, with the whole page scaled to fit one sheet
               const H = Math.ceil(printWin.document.body.offsetHeight) + 40;
-              const W = 1440;
-              const sheetW = 1587.4, sheetH = 1122.5;  // A3 landscape at 96 dpi
+              const W = 1000;
+              const sheetW = 793.7, sheetH = 1122.5;  // A4 portrait at 96 dpi
               const k = Math.min(sheetW / W, sheetH / H);
               const fit = printWin.document.createElement('style');
-              fit.textContent = '@page { size: A3 landscape; margin: 0; } html { overflow: hidden !important; } body { width: ' + W + 'px !important; zoom: ' + k + '; }';
+              fit.textContent = '@page { size: A4 portrait; margin: 0; } html { overflow: hidden !important; } body { width: ' + W + 'px !important; zoom: ' + k + '; }';
               printWin.document.head.appendChild(fit);
               printWin.focus();
               printWin.print();
