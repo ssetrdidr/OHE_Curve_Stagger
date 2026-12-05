@@ -1877,13 +1877,19 @@
 
           printWin.onload = () => {
             setTimeout(() => {
-              // Default paper: A4 portrait, with the whole page scaled to fit one sheet
-              const H = Math.ceil(printWin.document.body.offsetHeight) + 40;
-              const W = 1000;
-              const sheetW = 793.7, sheetH = 1122.5;  // A4 portrait at 96 dpi
-              const k = Math.min(sheetW / W, sheetH / H);
+              // Default paper: A4 portrait. Choose the column width that fills the sheet best, then scale to fit
+              const sheetW = 793.7, sheetH = 1122.5;   // A4 portrait at 96 dpi
+              const body = printWin.document.body;
+              let bestW = 1000, bestK = 0;
+              for (let W = 600; W <= 1100; W += 25) {
+                body.style.setProperty('width', W + 'px', 'important');
+                const H = Math.ceil(body.offsetHeight) + 40;
+                const k = Math.min(sheetW / W, sheetH / H);
+                if (k > bestK) { bestK = k; bestW = W; }
+              }
+              const W = bestW, k = bestK;
               const fit = printWin.document.createElement('style');
-              fit.textContent = '@page { size: A4 portrait; margin: 0; } html { overflow: hidden !important; } body { width: ' + W + 'px !important; zoom: ' + k + '; }';
+              fit.textContent = '@page { size: A4 portrait; margin: 0; } html { overflow: hidden !important; } #pwa-install-banner { display: none !important; } body { width: ' + W + 'px !important; zoom: ' + k + '; }';
               printWin.document.head.appendChild(fit);
               printWin.focus();
               printWin.print();
