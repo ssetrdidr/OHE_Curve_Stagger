@@ -1840,6 +1840,8 @@
 
           // Strip toolbar action buttons and toast box from the printed page
           pageClone.querySelectorAll('#toastBox').forEach(el => el.remove());
+          // The references are for on-screen use only, so they are left out of the printed page
+          [...pageClone.querySelectorAll('section')].filter((sec) => /references/i.test(sec.textContent) && /Step-by-Step/.test(sec.textContent)).forEach((sec) => sec.remove());
           const toolbar = pageClone.querySelector('header .flex.flex-wrap.items-center.gap-2:last-child');
           if (toolbar) toolbar.remove();
 
