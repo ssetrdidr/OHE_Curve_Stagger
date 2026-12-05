@@ -1791,42 +1791,90 @@
         showToast('Restored Bheema Bridge UP Line Mast 257/03 preset.');
       });
 
-      els.btnDownloadPDF.addEventListener('click', () => {
+      // Export PDF: builds one A4 portrait page directly (no browser print scaling).
+      // The page is laid out by the browser at a fixed width, rasterised with its real fonts, then placed on the sheet.
+      const pdfXmlEsc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const pdfBytesToBase64 = (buf) => {
+        const bytes = new Uint8Array(buf);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        return btoa(bin);
+      };
+      const pdfFontCss = async () => {
         try {
-          const printWin = window.open('', '_blank');
-          if (!printWin) {
-            showToast('Allow pop-ups to export PDF.');
-            return;
+          const cssUrl = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap';
+          let css = await (await fetch(cssUrl)).text();
+          const urls = [...new Set([...css.matchAll(/url\((https:\/\/[^)]+)\)/g)].map((m) => m[1]))];
+          for (const u of urls) {
+            const b64 = pdfBytesToBase64(await (await fetch(u)).arrayBuffer());
+            css = css.split('url(' + u + ')').join('url(data:font/woff2;base64,' + b64 + ')');
           }
+          return css;
+        } catch (e) { return ''; }
+      };
+      const loadJsPdf = () => new Promise((resolve, reject) => {
+        if (window.jspdf && window.jspdf.jsPDF) return resolve(window.jspdf.jsPDF);
+        const sc = document.createElement('script');
+        sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+        sc.onload = () => resolve(window.jspdf.jsPDF);
+        sc.onerror = reject;
+        document.head.appendChild(sc);
+      });
 
-          // Clone the full visible page (header, sidebar, canvas, legend, footer)
-          const __pdfView = window.__cadGetView ? window.__cadGetView() : null;
-          if (window.__cadResetView) window.__cadResetView();
-          window.__cadPinParallel(true);
-          const pageClone = document.documentElement.cloneNode(true);
-          // Print layout: drawing across the top (large); inputs, calculation and Step 4 in three compact columns below
-          const pClLeft = pageClone.querySelector('main > section.lg\\:col-span-4');
-          const pRight = pageClone.querySelector('main > section.lg\\:col-span-8');
-          if (pClLeft && pRight) {
-            const step4Head = [...pClLeft.querySelectorAll('strong')].find((x) => /Step 4:/.test(x.textContent));
-            const step1Head = [...pClLeft.querySelectorAll('strong')].find((x) => /Step 1:/.test(x.textContent));
+      els.btnDownloadPDF.addEventListener('click', async () => {
+        try {
+          showToast('Preparing PDF…');
+          const jsPDF = await loadJsPdf();
+          const fontCss = await pdfFontCss();
+          const svgStr = window.__cadSnapshotSVG();
+          const PW = 1000;                                  // layout width of the printed page (CSS px)
+
+          // Build a laid-out copy of the page in the print arrangement
+          const host = document.createElement('div');
+          host.style.cssText = 'position:absolute;left:-100000px;top:0;width:' + PW + 'px;background:#ffffff;';
+          host.innerHTML = document.body.innerHTML;
+          host.querySelectorAll('script, #toastBox, #pwa-install-banner, #zoomIn, #zoomOut, #zoomReset, #btnDownloadLong, #btnDownloadPDF, #btnDownloadPNG').forEach((el) => el.remove());
+          [...host.querySelectorAll('section')].filter((sec) => /references/i.test(sec.textContent) && /Step-by-Step/.test(sec.textContent)).forEach((sec) => sec.remove());
+          document.body.appendChild(host);
+
+          // Inputs: show current values as text
+          const liveInputs = document.querySelectorAll('input, select');
+          const hostInputs = host.querySelectorAll('input, select');
+          const keep = ['font-family','font-size','font-weight','color','background-color','border-top','border-right','border-bottom','border-left','border-radius','padding-top','padding-right','padding-bottom','padding-left','box-sizing','width','height','text-align'];
+          hostInputs.forEach((el, i) => {
+            const src = liveInputs[i];
+            if (!src) return;
+            if (el.tagName === 'SELECT') { el.value = src.value; return; }
+            if (el.type === 'range') { el.setAttribute('value', src.value); return; }
+            const cs = window.getComputedStyle(src);
+            const box = document.createElement('div');
+            box.className = el.className;
+            box.style.cssText = keep.map((k) => k + ':' + cs.getPropertyValue(k)).join(';') + ';display:flex;align-items:center;justify-content:' + (cs.textAlign === 'right' || cs.textAlign === 'end' ? 'flex-end' : 'flex-start') + ';white-space:nowrap;overflow:hidden;';
+            box.textContent = src.value;
+            el.replaceWith(box);
+          });
+
+          // Print arrangement: drawing across the top; inputs, calculation and Step 4 in three columns below
+          const pRight = host.querySelector('main > section.lg\\:col-span-8');
+          const pLeft = host.querySelector('main > section.lg\\:col-span-4');
+          const main = host.querySelector('main');
+          if (main) main.style.display = 'block';
+          if (pRight && pLeft) {
+            const step4Head = [...pLeft.querySelectorAll('strong')].find((x) => /Step 4:/.test(x.textContent));
+            const step1Head = [...pLeft.querySelectorAll('strong')].find((x) => /Step 1:/.test(x.textContent));
             let step4Card = null;
             if (step1Head && step4Head) {
               const anc1 = new Set();
               for (let n = step1Head; n; n = n.parentElement) anc1.add(n);
               let common = step4Head;
               while (common && !anc1.has(common)) common = common.parentElement;
-              if (common) {
-                step4Card = step4Head;
-                while (step4Card && step4Card.parentElement !== common) step4Card = step4Card.parentElement;
-              }
+              if (common) { step4Card = step4Head; while (step4Card && step4Card.parentElement !== common) step4Card = step4Card.parentElement; }
             }
-            const calcSec = [...pClLeft.children].find((k) => /step-by-step/i.test(k.textContent)) || null;
-            const safetyHead = [...pClLeft.querySelectorAll('strong')].find((x) => /Safety Protocol:/.test(x.textContent));
+            const calcSec = [...pLeft.children].find((k) => /step-by-step/i.test(k.textContent)) || null;
+            const safetyHead = [...pLeft.querySelectorAll('strong')].find((x) => /Safety Protocol:/.test(x.textContent));
             let safetyTop = safetyHead || null;
             while (safetyTop && calcSec && safetyTop.parentElement !== calcSec) safetyTop = safetyTop.parentElement;
             if (!calcSec || !safetyTop || safetyTop.parentElement !== calcSec) safetyTop = null;
-
             const colB = document.createElement('div');
             colB.style.cssText = 'display:flex;flex-direction:column;gap:8px;min-width:0;';
             if (calcSec) colB.appendChild(calcSec);
@@ -1836,113 +1884,64 @@
             if (safetyTop) colC.appendChild(safetyTop);
             const row = document.createElement('div');
             row.style.cssText = 'display:grid;grid-template-columns:1fr 1.05fr 0.95fr;gap:8px;align-items:start;margin-top:8px;';
-            pClLeft.before(pRight);
-            pClLeft.before(row);
-            row.append(pClLeft, colB, colC);
+            pLeft.before(pRight);
+            pLeft.before(row);
+            row.append(pLeft, colB, colC);
+            pRight.style.cssText = 'display:block;';
           }
-          window.__cadPinParallel(false);
-          if (__pdfView && window.__cadRestoreView) window.__cadRestoreView(__pdfView);
+          // Drawing at its own proportion
+          const wrap = host.querySelector('#canvasWrapper');
+          const live = host.querySelector('#cadSvg');
+          if (wrap && live) {
+            const w = Math.round(wrap.getBoundingClientRect().width);
+            const h = Math.round(w * 760 / 1000);
+            wrap.style.height = h + 'px';
+            wrap.style.minHeight = h + 'px';
+            const sized = svgStr.replace(/^<svg([^>]*)>/, (m, attrs) => '<svg' + attrs.replace(/\s(width|height)="[^"]*"/g, '') + ' width="' + w + '" height="' + h + '">');
+            const img = document.createElement('img');
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sized);
+            img.style.cssText = 'width:' + w + 'px;height:' + h + 'px;display:block;';
+            live.replaceWith(img);
+          }
 
-          // Strip toolbar action buttons and toast box from the printed page
-          pageClone.querySelectorAll('#toastBox').forEach(el => el.remove());
-          // The references are for on-screen use only, so they are left out of the printed page
-          [...pageClone.querySelectorAll('section')].filter((sec) => /references/i.test(sec.textContent) && /Step-by-Step/.test(sec.textContent)).forEach((sec) => sec.remove());
-          const toolbar = pageClone.querySelector('header .flex.flex-wrap.items-center.gap-2:last-child');
-          if (toolbar) toolbar.remove();
+          const H = Math.ceil(host.getBoundingClientRect().height);
+          host.style.cssText = 'width:' + PW + 'px;position:static;left:auto;top:auto;background:#ffffff;';
+          const ser = new XMLSerializer();
+          const bodyXml = ser.serializeToString(host);
+          const styleXml = [...document.querySelectorAll('style')].map((st) => ser.serializeToString(st)).join('');
+          host.remove();
 
-          const __pxW = 1000;
-          const __pxH = 1000;
-          const printCss = `
-            <style>
-              @page { size: ${__pxW}px ${__pxH}px; margin: 0; }
-              html, body {
-                width: ${__pxW}px !important;
-                height: auto !important;
-                min-height: 0 !important;
-                overflow: visible !important;
-                background: #fff !important;
-                margin: 0 !important;
-              }
-              .lg\\:sticky { position: static !important; }
-              .lg\\:h-\\[calc\\(100vh-1\\.5rem\\)\\] { height: auto !important; }
-              .lg\\:min-h-0 { min-height: 0 !important; }
-              main { display: block !important; }
-              #canvasWrapper { height: auto !important; min-height: 0 !important; aspect-ratio: 1000 / 760; }
-              #cadSvg { width: 100% !important; height: 100% !important; max-height: none !important; }
-              main > * { grid-column: auto !important; min-width: 0 !important; }
-              .min-h-\[540px\], .sm\:min-h-\[620px\] { min-height: 460px !important; }
-              * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-            </style>
-          `;
+          // Page content as an SVG image (the browser lays out the text itself), rasterised at 3x
+          const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + PW + '" height="' + H + '">' +
+            '<foreignObject x="0" y="0" width="' + PW + '" height="' + H + '">' +
+            '<div xmlns="http://www.w3.org/1999/xhtml">' +
+            '<style>' + pdfXmlEsc(fontCss) + '</style>' + styleXml + bodyXml + '</div></foreignObject></svg>';
+          const img2 = new Image();
+          img2.onload = () => {
+            const S = 3;
+            const canvas = document.createElement('canvas');
+            canvas.width = PW * S; canvas.height = H * S;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.scale(S, S);
+            ctx.drawImage(img2, 0, 0, PW, H);
 
-          const headHtml = pageClone.querySelector('head').innerHTML;
-          const bodyHtml = pageClone.querySelector('body').innerHTML;
-
-          printWin.document.open();
-          printWin.document.write(
-            '<!DOCTYPE html><html><head>' + headHtml + printCss + '</head><body>' + bodyHtml + '</body></html>'
-          );
-          printWin.document.close();
-
-          printWin.onload = () => {
-            setTimeout(() => {
-              // Default paper: A4 portrait. Measure the real content extent and scale it uniformly
-              // until it touches the narrow border (about 3%) on the first limit reached
-              const sheetW = 793.7, sheetH = 1122.5;   // A4 portrait at 96 dpi
-              const border = 0.03;
-              const fillW = sheetW * (1 - 2 * border), fillH = sheetH * (1 - 2 * border);
-              const body = printWin.document.body;
-              const extent = () => {
-                const br = body.getBoundingClientRect();
-                let r = br.left, bt = br.top;
-                body.querySelectorAll('*').forEach((el) => {
-                  const q = el.getBoundingClientRect();
-                  if (q.width > 0 && q.height > 0) { r = Math.max(r, q.right); bt = Math.max(bt, q.bottom); }
-                });
-                return { w: r - br.left, h: bt - br.top, left: br.left, top: br.top };
-              };
-              let bestW = 1000, bestK = 0, bestExt = null;
-              for (let W = 600; W <= 1100; W += 25) {
-                body.style.setProperty('width', W + 'px', 'important');
-                const e = extent();
-                const k = Math.min(fillW / e.w, fillH / e.h);
-                if (k > bestK) { bestK = k; bestW = W; bestExt = e; }
-              }
-              const W = bestW, k = bestK;
-              body.style.setProperty('width', W + 'px', 'important');
-              // Refine: measure the zoomed result on the page and correct the scale until it fills the border
-              let kk = k;
-              const zoomStyle = printWin.document.createElement('style');
-              printWin.document.head.appendChild(zoomStyle);
-              for (let it = 0; it < 4; it++) {
-                zoomStyle.textContent = 'body { zoom: ' + kk + ' !important; }';
-                const vr = body.getBoundingClientRect();
-                let vr2 = vr.right, vb2 = vr.bottom, vl = vr.left, vt = vr.top;
-                body.querySelectorAll('*').forEach((el) => {
-                  const q = el.getBoundingClientRect();
-                  if (q.width > 0 && q.height > 0) { vr2 = Math.max(vr2, q.right); vb2 = Math.max(vb2, q.bottom); }
-                });
-                const vw = vr2 - vl, vh = vb2 - vt;
-                if (vw <= 0 || vh <= 0) break;
-                const f = Math.min(fillW / vw, fillH / vh);
-                if (Math.abs(f - 1) < 0.003) break;
-                kk *= f;
-              }
-              const k2 = kk;
-              const cw = bestExt.w, ch = bestExt.h;
-              const leftShown = (sheetW - cw * k2) / 2;
-              const topShown = (sheetH - ch * k2) / 2;
-              const fit = printWin.document.createElement('style');
-              fit.textContent = '@page { size: A4 portrait; margin: 0; } html { overflow: hidden !important; width: ' + sheetW + 'px !important; height: ' + sheetH + 'px !important; } #pwa-install-banner { display: none !important; } body { width: ' + W + 'px !important; margin: ' + (topShown / k2) + 'px 0 0 ' + (leftShown / k2) + 'px !important; zoom: ' + k2 + '; flex: none; }';
-              printWin.document.head.appendChild(fit);
-              printWin.focus();
-              printWin.print();
-            }, 400);
+            // A4 portrait, with a small border; scale the content to fill the sheet width or height
+            const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+            const pageW = 210, pageH = 297, border = 6;
+            const availW = pageW - 2 * border, availH = pageH - 2 * border;
+            const scale = Math.min(availW / PW, availH / H);   // mm per CSS px
+            const wMm = PW * scale, hMm = H * scale;
+            const x = (pageW - wMm) / 2, y = (pageH - hMm) / 2;
+            doc.addImage(canvas.toDataURL('image/png'), 'PNG', x, y, wMm, hMm);
+            doc.save('OHE_Stagger_257-03.pdf');
+            showToast('PDF saved.');
           };
-
-          showToast('Opening single-page PDF export…');
+          img2.onerror = () => showToast('PDF failed while drawing the page.');
+          img2.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
         } catch (err) {
-          showToast('PDF export failed.');
+          showToast('PDF export failed. Check your internet connection and try again.');
         }
       });
 
