@@ -1886,25 +1886,54 @@
 
           printWin.onload = () => {
             setTimeout(() => {
-              // Default paper: A4 portrait. Scale the page to fill the sheet width (with a small side border),
-              // then centre any leftover height evenly above and below
+              // Default paper: A4 portrait. Measure the real content extent and scale it uniformly
+              // until it touches the narrow border (about 3%) on the first limit reached
               const sheetW = 793.7, sheetH = 1122.5;   // A4 portrait at 96 dpi
-              const fillW = sheetW * 0.97;             // small left and right border
+              const border = 0.03;
+              const fillW = sheetW * (1 - 2 * border), fillH = sheetH * (1 - 2 * border);
               const body = printWin.document.body;
-              let bestW = 1000, bestK = 0;
+              const extent = () => {
+                const br = body.getBoundingClientRect();
+                let r = br.left, bt = br.top;
+                body.querySelectorAll('*').forEach((el) => {
+                  const q = el.getBoundingClientRect();
+                  if (q.width > 0 && q.height > 0) { r = Math.max(r, q.right); bt = Math.max(bt, q.bottom); }
+                });
+                return { w: r - br.left, h: bt - br.top, left: br.left, top: br.top };
+              };
+              let bestW = 1000, bestK = 0, bestExt = null;
               for (let W = 600; W <= 1100; W += 25) {
                 body.style.setProperty('width', W + 'px', 'important');
-                const H = Math.ceil(body.offsetHeight) + 40;
-                const k = Math.min(fillW / W, sheetH / H);
-                if (k > bestK) { bestK = k; bestW = W; }
+                const e = extent();
+                const k = Math.min(fillW / e.w, fillH / e.h);
+                if (k > bestK) { bestK = k; bestW = W; bestExt = e; }
               }
               const W = bestW, k = bestK;
               body.style.setProperty('width', W + 'px', 'important');
-              const Hc = Math.ceil(body.offsetHeight);
-              const topShown = Math.max(0, (sheetH - Hc * k) / 2);
-              const leftShown = Math.max(0, (sheetW - W * k) / 2);
+              // Refine: measure the zoomed result on the page and correct the scale until it fills the border
+              let kk = k;
+              const zoomStyle = printWin.document.createElement('style');
+              printWin.document.head.appendChild(zoomStyle);
+              for (let it = 0; it < 4; it++) {
+                zoomStyle.textContent = 'body { zoom: ' + kk + ' !important; }';
+                const vr = body.getBoundingClientRect();
+                let vr2 = vr.right, vb2 = vr.bottom, vl = vr.left, vt = vr.top;
+                body.querySelectorAll('*').forEach((el) => {
+                  const q = el.getBoundingClientRect();
+                  if (q.width > 0 && q.height > 0) { vr2 = Math.max(vr2, q.right); vb2 = Math.max(vb2, q.bottom); }
+                });
+                const vw = vr2 - vl, vh = vb2 - vt;
+                if (vw <= 0 || vh <= 0) break;
+                const f = Math.min(fillW / vw, fillH / vh);
+                if (Math.abs(f - 1) < 0.003) break;
+                kk *= f;
+              }
+              const k2 = kk;
+              const cw = bestExt.w, ch = bestExt.h;
+              const leftShown = (sheetW - cw * k2) / 2;
+              const topShown = (sheetH - ch * k2) / 2;
               const fit = printWin.document.createElement('style');
-              fit.textContent = '@page { size: A4 portrait; margin: 0; } html { display: flex !important; justify-content: center; align-items: center; width: ' + sheetW + 'px !important; height: ' + sheetH + 'px !important; overflow: hidden !important; } #pwa-install-banner { display: none !important; } body { width: ' + W + 'px !important; margin: 0 !important; zoom: ' + k + '; flex: none; }';
+              fit.textContent = '@page { size: A4 portrait; margin: 0; } html { overflow: hidden !important; width: ' + sheetW + 'px !important; height: ' + sheetH + 'px !important; } #pwa-install-banner { display: none !important; } body { width: ' + W + 'px !important; margin: ' + (topShown / k2) + 'px 0 0 ' + (leftShown / k2) + 'px !important; zoom: ' + k2 + '; flex: none; }';
               printWin.document.head.appendChild(fit);
               printWin.focus();
               printWin.print();
