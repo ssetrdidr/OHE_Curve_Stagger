@@ -1804,13 +1804,12 @@
           if (window.__cadResetView) window.__cadResetView();
           window.__cadPinParallel(true);
           const pageClone = document.documentElement.cloneNode(true);
-          // Print layout (A4 portrait, two columns): left = inputs and calculation; right = drawing, Step 4, safety note
+          // Print layout: drawing across the top (large); inputs, calculation and Step 4 in three compact columns below
           const pClLeft = pageClone.querySelector('main > section.lg\\:col-span-4');
           const pRight = pageClone.querySelector('main > section.lg\\:col-span-8');
           if (pClLeft && pRight) {
             const step4Head = [...pClLeft.querySelectorAll('strong')].find((x) => /Step 4:/.test(x.textContent));
             const step1Head = [...pClLeft.querySelectorAll('strong')].find((x) => /Step 1:/.test(x.textContent));
-            // The Step 4 card is the child of the steps container (shared with Step 1) that holds the Step 4 heading
             let step4Card = null;
             if (step1Head && step4Head) {
               const anc1 = new Set();
@@ -1822,18 +1821,24 @@
                 while (step4Card && step4Card.parentElement !== common) step4Card = step4Card.parentElement;
               }
             }
-            // The safety note is a card inside the calculation section; find the child of that section which holds it
-            const calcSec = [...pClLeft.children].find((k) => /STEP-BY-STEP/.test(k.textContent)) || null;
+            const calcSec = [...pClLeft.children].find((k) => /step-by-step/i.test(k.textContent)) || null;
             const safetyHead = [...pClLeft.querySelectorAll('strong')].find((x) => /Safety Protocol:/.test(x.textContent));
             let safetyTop = safetyHead || null;
             while (safetyTop && calcSec && safetyTop.parentElement !== calcSec) safetyTop = safetyTop.parentElement;
             if (!calcSec || !safetyTop || safetyTop.parentElement !== calcSec) safetyTop = null;
-            const col2 = document.createElement('div');
-            col2.style.cssText = 'display:flex;flex-direction:column;gap:12px;min-width:0;';
-            col2.appendChild(pRight);
-            if (step4Card) col2.appendChild(step4Card);
-            if (safetyTop) col2.appendChild(safetyTop);
-            pClLeft.after(col2);
+
+            const colB = document.createElement('div');
+            colB.style.cssText = 'display:flex;flex-direction:column;gap:8px;min-width:0;';
+            if (calcSec) colB.appendChild(calcSec);
+            const colC = document.createElement('div');
+            colC.style.cssText = 'display:flex;flex-direction:column;gap:8px;min-width:0;';
+            if (step4Card) colC.appendChild(step4Card);
+            if (safetyTop) colC.appendChild(safetyTop);
+            const row = document.createElement('div');
+            row.style.cssText = 'display:grid;grid-template-columns:1fr 1.05fr 0.95fr;gap:8px;align-items:start;margin-top:8px;';
+            pClLeft.before(pRight);
+            pClLeft.before(row);
+            row.append(pClLeft, colB, colC);
           }
           window.__cadPinParallel(false);
           if (__pdfView && window.__cadRestoreView) window.__cadRestoreView(__pdfView);
@@ -1861,7 +1866,9 @@
               .lg\\:sticky { position: static !important; }
               .lg\\:h-\\[calc\\(100vh-1\\.5rem\\)\\] { height: auto !important; }
               .lg\\:min-h-0 { min-height: 0 !important; }
-              main { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 12px !important; align-items: start !important; }
+              main { display: block !important; }
+              #canvasWrapper { height: auto !important; min-height: 0 !important; aspect-ratio: 1000 / 760; }
+              #cadSvg { width: 100% !important; height: 100% !important; max-height: none !important; }
               main > * { grid-column: auto !important; min-width: 0 !important; }
               .min-h-\[540px\], .sm\:min-h-\[620px\] { min-height: 460px !important; }
               * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
