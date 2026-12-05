@@ -1857,9 +1857,13 @@
 
           printWin.onload = () => {
             setTimeout(() => {
-              const H = Math.ceil(printWin.document.documentElement.scrollHeight) + 40;
+              // Default paper: A3 landscape, with the whole page scaled to fit one sheet
+              const H = Math.ceil(printWin.document.body.offsetHeight) + 40;
+              const W = 1440;
+              const sheetW = 1587.4, sheetH = 1122.5;  // A3 landscape at 96 dpi
+              const k = Math.min(sheetW / W, sheetH / H);
               const fit = printWin.document.createElement('style');
-              fit.textContent = '@page { size: 1440px ' + H + 'px; margin: 0; } html, body { height: ' + H + 'px !important; }';
+              fit.textContent = '@page { size: A3 landscape; margin: 0; } html { overflow: hidden !important; } body { width: ' + W + 'px !important; zoom: ' + k + '; }';
               printWin.document.head.appendChild(fit);
               printWin.focus();
               printWin.print();
