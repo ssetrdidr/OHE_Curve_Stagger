@@ -1856,84 +1856,122 @@
       });
 
 
-      // Long screenshot: the whole webpage in one PNG, with the drawing at the fixed parallel position
-      const loadScriptOnce = (src) => new Promise((resolve, reject) => {
-        if (window.html2canvas) return resolve();
-        const sc = document.createElement('script');
-        sc.src = src; sc.onload = resolve; sc.onerror = reject;
-        document.head.appendChild(sc);
-      });
+      // Long screenshot: the whole page as one PNG, drawn by the browser's own layout (text centred correctly)
+      const xmlEsc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const bytesToBase64 = (buf) => {
+        const bytes = new Uint8Array(buf);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        }
+        return btoa(bin);
+      };
+      // Embed the page's Google fonts inside the image, so the text uses the same typefaces
+      const embedGoogleFonts = async () => {
+        const cssUrl = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap';
+        let css = await (await fetch(cssUrl)).text();
+        const urls = [...new Set([...css.matchAll(/url\((https:\/\/[^)]+)\)/g)].map((m) => m[1]))];
+        for (const u of urls) {
+          const b64 = bytesToBase64(await (await fetch(u)).arrayBuffer());
+          css = css.split('url(' + u + ')').join('url(data:font/woff2;base64,' + b64 + ')');
+        }
+        return css;
+      };
       els.btnDownloadLong.addEventListener('click', async () => {
         try {
           showToast('Preparing long screenshot…');
           const svgStr = window.__cadSnapshotSVG();
-          await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
-          const canvas = await window.html2canvas(document.documentElement, {
-            scale: 2,
-            backgroundColor: '#ffffff',
-            useCORS: true,
-            windowWidth: document.documentElement.clientWidth,
-            windowHeight: document.documentElement.scrollHeight,
-            scrollX: 0,
-            scrollY: 0,
-            onclone: (doc) => {
-              // Lay the page out as a single column, so the long image has no empty side column
-              const main = doc.querySelector('main');
-              if (main) main.style.gridTemplateColumns = '1fr';
-              doc.querySelectorAll('main > section').forEach((el) => {
-                el.style.gridColumn = '1 / -1';
-                el.style.position = 'static';
-                el.style.height = 'auto';
-                el.style.alignSelf = 'auto';
-              });
+          let fontCss = '';
+          try { fontCss = await embedGoogleFonts(); } catch (e) { fontCss = ''; }
+          const W = document.documentElement.clientWidth;
 
-              // Copy the current input values into the cloned page, shown as styled text so they are not clipped
-              const liveInputs = document.querySelectorAll('input, select');
-              const cloneInputs = doc.querySelectorAll('input, select');
-              const keep = ['font-family','font-size','font-weight','color','background-color','border-top','border-right','border-bottom','border-left','border-radius','padding-top','padding-right','padding-bottom','padding-left','box-sizing','width','height','text-align'];
-              cloneInputs.forEach((el, i) => {
-                const src = liveInputs[i];
-                if (!src) return;
-                if (el.tagName === 'SELECT') { el.value = src.value; return; }
-                if (el.type === 'range') { el.setAttribute('value', src.value); el.value = src.value; return; }
-                const cs = window.getComputedStyle(src);
-                const box = doc.createElement('div');
-                box.className = el.className;
-                box.style.cssText = keep.map(k => k + ':' + cs.getPropertyValue(k)).join(';') + ';display:flex;align-items:center;justify-content:' + (cs.textAlign === 'right' || cs.textAlign === 'end' ? 'flex-end' : 'flex-start') + ';white-space:nowrap;overflow:hidden;';
-                box.textContent = src.value;
-                el.replaceWith(box);
-              });
+          // Lay out a copy of the page at the same width, in one column, with the drawing at the fixed position
+          const host = document.createElement('div');
+          host.style.cssText = 'position:absolute;left:-100000px;top:0;width:' + W + 'px;';
+          host.innerHTML = document.body.innerHTML;
+          host.querySelectorAll('script, #toastBox, #zoomIn, #zoomOut, #zoomReset, #btnDownloadLong, #btnDownloadPDF, #btnDownloadPNG').forEach((el) => el.remove());
+          document.body.appendChild(host);
 
-              // Replace the live drawing with the fixed-position snapshot, sized to the single-column width
-              const wrap = doc.getElementById('canvasWrapper');
-              const live = doc.getElementById('cadSvg');
-              if (wrap && live) {
-                const w = Math.round(wrap.getBoundingClientRect().width);
-                const h = Math.round(w * 760 / 1000);
-                wrap.style.height = h + 'px';
-                wrap.style.minHeight = h + 'px';
-                const sized = svgStr.replace(/^<svg([^>]*)>/, (m, attrs) => '<svg' + attrs.replace(/\s(width|height)="[^"]*"/g, '') + ' width="' + w + '" height="' + h + '">');
-                const img = doc.createElement('img');
-                img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sized);
-                img.style.width = w + 'px';
-                img.style.height = h + 'px';
-                img.style.display = 'block';
-                live.replaceWith(img);
-              }
-              doc.querySelectorAll('#zoomIn, #zoomOut, #zoomReset, #btnDownloadLong, #btnDownloadPDF, #btnDownloadPNG, #toastBox').forEach((el) => el.remove());
-            }
+          const main = host.querySelector('main');
+          if (main) main.style.gridTemplateColumns = '1fr';
+          host.querySelectorAll('main > section').forEach((el) => {
+            el.style.gridColumn = '1 / -1';
+            el.style.position = 'static';
+            el.style.height = 'auto';
+            el.style.alignSelf = 'auto';
           });
-          canvas.toBlob((blob) => {
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'OHE_Stagger_257-03_long_screenshot.png';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 2000);
-            showToast('Long screenshot saved.');
-          }, 'image/png');
+
+          // Input boxes: show the current values as styled text
+          const liveInputs = document.querySelectorAll('input, select');
+          const hostInputs = host.querySelectorAll('input, select');
+          const keep = ['font-family','font-size','font-weight','color','background-color','border-top','border-right','border-bottom','border-left','border-radius','padding-top','padding-right','padding-bottom','padding-left','box-sizing','width','height','text-align'];
+          hostInputs.forEach((el, i) => {
+            const src = liveInputs[i];
+            if (!src) return;
+            if (el.tagName === 'SELECT') { el.value = src.value; return; }
+            if (el.type === 'range') { el.setAttribute('value', src.value); return; }
+            const cs = window.getComputedStyle(src);
+            const box = document.createElement('div');
+            box.className = el.className;
+            box.style.cssText = keep.map((k) => k + ':' + cs.getPropertyValue(k)).join(';') + ';display:flex;align-items:center;justify-content:' + (cs.textAlign === 'right' || cs.textAlign === 'end' ? 'flex-end' : 'flex-start') + ';white-space:nowrap;overflow:hidden;';
+            box.textContent = src.value;
+            el.replaceWith(box);
+          });
+
+          // Drawing: the fixed-position snapshot, at the single-column width
+          const wrap = host.querySelector('#canvasWrapper');
+          const live = host.querySelector('#cadSvg');
+          if (wrap && live) {
+            const w = Math.round(wrap.getBoundingClientRect().width);
+            const h = Math.round(w * 760 / 1000);
+            wrap.style.height = h + 'px';
+            wrap.style.minHeight = h + 'px';
+            const sized = svgStr.replace(/^<svg([^>]*)>/, (m, attrs) => '<svg' + attrs.replace(/\s(width|height)="[^"]*"/g, '') + ' width="' + w + '" height="' + h + '">');
+            const img = document.createElement('img');
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sized);
+            img.style.cssText = 'width:' + w + 'px;height:' + h + 'px;display:block;';
+            live.replaceWith(img);
+          }
+
+          const H = Math.ceil(host.getBoundingClientRect().height);
+          host.style.cssText = 'width:' + W + 'px;position:static;left:auto;top:auto;';
+          const ser = new XMLSerializer();
+          const bodyXml = ser.serializeToString(host);
+          const styleXml = [...document.querySelectorAll('style')].map((st) => ser.serializeToString(st)).join('');
+          host.remove();
+
+          const svg =
+            '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '">' +
+            '<foreignObject x="0" y="0" width="' + W + '" height="' + H + '">' +
+            '<div xmlns="http://www.w3.org/1999/xhtml">' +
+            '<style>' + xmlEsc(fontCss) + '</style>' + styleXml + bodyXml +
+            '</div></foreignObject></svg>';
+
+          const img2 = new Image();
+          img2.onload = () => {
+            const scale = 2;
+            const canvas = document.createElement('canvas');
+            canvas.width = W * scale;
+            canvas.height = H * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.scale(scale, scale);
+            ctx.drawImage(img2, 0, 0, W, H);
+            canvas.toBlob((blob) => {
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'OHE_Stagger_257-03_long_screenshot.png';
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(url), 2000);
+              showToast('Long screenshot saved.');
+            }, 'image/png');
+          };
+          img2.onerror = () => showToast('Long screenshot failed while drawing the page.');
+          img2.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
         } catch (err) {
           showToast('Long screenshot failed. Check your internet connection and try again.');
         }
