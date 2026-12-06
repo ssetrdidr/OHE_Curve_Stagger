@@ -1904,7 +1904,13 @@
             live.replaceWith(img);
           }
 
-          const H = Math.ceil(host.getBoundingClientRect().height);
+          const hr = host.getBoundingClientRect();
+          let extR = 0, extB = 0;
+          host.querySelectorAll('*').forEach((el) => { const q = el.getBoundingClientRect(); if (q.width > 0 && q.height > 0) { extR = Math.max(extR, q.right - hr.left); extB = Math.max(extB, q.bottom - hr.top); } });
+          // The printed page ends at the footer line, so ignore any empty space below it
+          const footerEl = host.querySelector('footer');
+          if (footerEl) extB = footerEl.getBoundingClientRect().bottom - hr.top;
+          const CW = Math.ceil(Math.max(extR, 1)), H = Math.ceil(Math.max(extB, 1));
           host.style.cssText = 'width:' + PW + 'px;position:static;left:auto;top:auto;background:#ffffff;';
           const ser = new XMLSerializer();
           const bodyXml = ser.serializeToString(host);
@@ -1920,21 +1926,36 @@
           img2.onload = () => {
             const S = 3;
             const canvas = document.createElement('canvas');
-            canvas.width = PW * S; canvas.height = H * S;
+            canvas.width = CW * S; canvas.height = H * S;
             const ctx = canvas.getContext('2d');
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.scale(S, S);
-            ctx.drawImage(img2, 0, 0, PW, H);
+            ctx.drawImage(img2, 0, 0, CW, H);
 
-            // A4 portrait, with a small border; scale the content to fill the sheet width or height
+            // Crop to the printed content itself (ignores any blank space), then fit it to the sheet diagonally
+            const cw0 = canvas.width, ch0 = canvas.height;
+            const px = ctx.getImageData(0, 0, cw0, ch0).data;
+            const ink = (x, y) => { const i = (y * cw0 + x) * 4; return px[i] + px[i + 1] + px[i + 2] < 720; };
+            let top = 0, bottom = ch0 - 1, left = 0, right = cw0 - 1;
+            const rowHas = (y) => { for (let x = 0; x < cw0; x += 2) if (ink(x, y)) return true; return false; };
+            const colHas = (x) => { for (let y = 0; y < ch0; y += 2) if (ink(x, y)) return true; return false; };
+            while (top < bottom && !rowHas(top)) top++;
+            while (bottom > top && !rowHas(bottom)) bottom--;
+            while (left < right && !colHas(left)) left++;
+            while (right > left && !colHas(right)) right--;
+            const cropW = right - left + 1, cropH = bottom - top + 1;
+            const crop = document.createElement('canvas');
+            crop.width = cropW; crop.height = cropH;
+            crop.getContext('2d').drawImage(canvas, left, top, cropW, cropH, 0, 0, cropW, cropH);
+
             const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
             const pageW = 210, pageH = 297, border = 6;
             const availW = pageW - 2 * border, availH = pageH - 2 * border;
-            const scale = Math.min(availW / PW, availH / H);   // mm per CSS px
-            const wMm = PW * scale, hMm = H * scale;
+            const mmPerPx = Math.min(availW / (cropW / S), availH / (cropH / S));   // mm per CSS px
+            const wMm = (cropW / S) * mmPerPx, hMm = (cropH / S) * mmPerPx;
             const x = (pageW - wMm) / 2, y = (pageH - hMm) / 2;
-            doc.addImage(canvas.toDataURL('image/png'), 'PNG', x, y, wMm, hMm);
+            doc.addImage(crop.toDataURL('image/png'), 'PNG', x, y, wMm, hMm);
             doc.save('OHE_Stagger_257-03.pdf');
             showToast('PDF saved.');
           };
