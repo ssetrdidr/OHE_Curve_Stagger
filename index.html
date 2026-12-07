@@ -228,7 +228,7 @@
 
           <!-- Measurement Note -->
           <p class="text-[11px] text-slate-600 bg-sky-50/80 border border-sky-200/80 rounded-lg px-2.5 py-1.5 leading-snug">
-            <strong>Note:</strong> Measure the contact wire height with the track gauge resting across both rails, and mark <strong>Cw</strong> on the gauge.
+            <strong>Note:</strong> Measure the contact wire height with the track gauge resting across both rails, and mark <strong>Cw</strong> on the gauge (along the inclined rolling plane).
           </p>
 
           <!-- Height of Contact Wire Hcw -->
@@ -422,7 +422,7 @@
 
             <!-- 3. Inclined Rail Level -->
             <div class="flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded border border-slate-200">
-              <span class="text-slate-700 font-semibold truncate">Inclined Rail Level</span>
+              <span class="text-slate-700 font-semibold truncate">Inclined Rail Level (Rolling Plane)</span>
               <div class="flex items-center gap-2 shrink-0">
                 <svg width="76" height="10"><line x1="0" y1="5" x2="76" y2="5" stroke="#0f172a" stroke-width="2.2" /></svg>
               </div>
@@ -430,7 +430,7 @@
 
             <!-- 4. Perpendicular to Inclined Rail Level -->
             <div class="flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded border border-slate-200">
-              <span class="text-slate-700 font-semibold truncate">Perpendicular to Inclined Rail Level</span>
+              <span class="text-slate-700 font-semibold truncate">Perpendicular to Inclined Rail Level (Rolling Plane)</span>
               <div class="flex items-center gap-2 shrink-0">
                 <svg width="76" height="10"><line x1="0" y1="5" x2="76" y2="5" stroke="#0284c7" stroke-width="2" /></svg>
               </div>
@@ -826,7 +826,7 @@
             <div style="padding-left:32px;color:${N};">= ${sym('Hcw(measured)', C_HCW)} × cos(${sym('θ', N)})</div>
             <div style="padding-left:48px;color:${N};">= <span style="color:#0f172a;">${state.hcw}</span> × cos(${calc.trueAngleDeg.toFixed(2)}°)</div>
             <div style="padding-left:64px;color:${C_GEO};font-weight:700;">= ${calc.hPclMm} mm</div>
-            <div class="text-[10.5px] text-slate-500 mt-1">• Length along the inclined P℄ axis from Inclined Rail Level (T℄) to 0 (P℄).</div>
+            <div class="text-[10.5px] text-slate-500 mt-1">• Length along the inclined P℄ axis from Inclined Rail Level (Rolling Plane) (T℄) to 0 (P℄).</div>
           </div>
         </div>
       `;
@@ -1033,6 +1033,10 @@
 
       layers.track.appendChild(svgEl('text', {
         x: rlStartX - 6, y: rlStartY - 8, 'text-anchor': 'start',
+        fill: pal.ink, 'font-family': 'JetBrains Mono, monospace', 'font-size': '10.5', 'font-weight': '600'
+      }, '(Rolling Plane)'));
+      layers.track.appendChild(svgEl('text', {
+        x: rlStartX - 6, y: rlStartY - 22, 'text-anchor': 'start',
         fill: pal.ink, 'font-family': 'JetBrains Mono, monospace', 'font-size': '10.5', 'font-weight': '600'
       }, 'INCLINED RAIL LEVEL'));
 
